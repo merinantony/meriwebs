@@ -6,8 +6,8 @@ email: "hello@meriwebs.com"
 description: >-
   Meriwebs is the all-in-one AI-powered visual website builder platform. Design, 
   publish, and scale breathtaking responsive websites in minutes without writing code.
-baseurl: "/meriwebs" # the subpath of your site, e.g. /blog
-url: "https://merinantony.github.io" # the base hostname & protocol for your site
+baseurl: "" # empty string for root custom domain
+url: "https://meriwebs.in" # custom GoDaddy domain
 author:
   name: "Meriwebs Team"
   email: "hello@meriwebs.com"
