@@ -1,0 +1,45 @@
+# ==============================================================================
+# MERIWEBS - Jekyll & GitHub Pages Configuration
+# ==============================================================================
+title: "Meriwebs — Next-Gen AI & Visual Website Builder Platform"
+email: "hello@meriwebs.com"
+description: >-
+  Meriwebs is the all-in-one AI-powered visual website builder platform. Design, 
+  publish, and scale breathtaking responsive websites in minutes without writing code.
+baseurl: "/meriwebs" # the subpath of your site, e.g. /blog
+url: "https://merinantony.github.io" # the base hostname & protocol for your site
+author:
+  name: "Meriwebs Team"
+  email: "hello@meriwebs.com"
+
+# Build settings
+markdown: kramdown
+theme: null
+permalink: /:year/:month/:day/:title/
+
+# Plugins for GitHub Pages compatibility
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# Exclude files from Jekyll build
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  - README.md
+  - LICENSE
+
+# Default layout for pages
+defaults:
+  -
+    scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: "default"

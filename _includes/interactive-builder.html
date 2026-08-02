@@ -1,0 +1,70 @@
+<!-- Interactive Live Mini Page Builder Widget -->
+<section id="interactive-builder-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge-pill-glow mb-2"><i class="fas fa-wand-magic-sparkles"></i> LIVE PLAYGROUND</span>
+            <h2 class="section-heading">Experience the Meriwebs Canvas</h2>
+            <p class="section-subheading text-muted-custom">
+                Switch responsive viewports, test instant theme presets, or trigger AI design generation in real-time.
+            </p>
+        </div>
+
+        <div class="builder-window mx-auto" style="max-width: 1040px;">
+            <!-- Top Window Bar -->
+            <div class="builder-topbar">
+                <div class="builder-dots">
+                    <span class="builder-dot dot-red"></span>
+                    <span class="builder-dot dot-yellow"></span>
+                    <span class="builder-dot dot-green"></span>
+                </div>
+
+                <!-- Viewport Control -->
+                <div class="builder-viewport-controls">
+                    <button class="btn-viewport active" data-viewport="desktop" title="Desktop View">
+                        <i class="fas fa-desktop me-1"></i> Desktop
+                    </button>
+                    <button class="btn-viewport" data-viewport="tablet" title="Tablet View">
+                        <i class="fas fa-tablet-screen-button me-1"></i> Tablet
+                    </button>
+                    <button class="btn-viewport" data-viewport="mobile" title="Mobile View">
+                        <i class="fas fa-mobile-screen-button me-1"></i> Mobile
+                    </button>
+                </div>
+
+                <!-- Theme Preset Toggles -->
+                <div class="builder-theme-presets">
+                    <span class="text-muted small me-1 d-none d-md-inline">Theme:</span>
+                    <button class="btn-preset active" data-preset="cyber">Cyber</button>
+                    <button class="btn-preset" data-preset="glass">Glass</button>
+                    <button class="btn-preset" data-preset="neon">Neon</button>
+                    <button class="btn-preset" data-preset="minimal">Minimal</button>
+                </div>
+            </div>
+
+            <!-- AI Prompt Simulation Bar -->
+            <div class="builder-ai-prompt-bar">
+                <div class="ai-prompt-input-box">
+                    <i class="fas fa-robot"></i>
+                    <input type="text" id="aiPromptInput" class="ai-prompt-input" value="Generate a modern SaaS hero section with high-converting copy..." readonly />
+                </div>
+                <button type="button" id="btnRunAiDemo" class="btn btn-mw-primary" style="padding: 8px 20px; font-size: 0.85rem;">
+                    <i class="fas fa-sparkles"></i> AI Generate
+                </button>
+            </div>
+
+            <!-- Canvas Workspace -->
+            <div class="builder-canvas-wrapper" id="builderCanvasWrapper">
+                <div class="builder-preview-frame viewport-desktop" id="builderPreviewFrame">
+                    <div class="preview-inner preset-cyber" id="previewInner">
+                        <span class="preview-pill" id="previewPill">MERIWEBS TEMPLATE ALPHA</span>
+                        <h3 class="preview-heading" id="previewHeading">Design Without Boundaries</h3>
+                        <p class="preview-text" id="previewText">
+                            Launch beautiful websites with clean HTML5 code, supercharged SEO, and instant global CDN delivery.
+                        </p>
+                        <button class="preview-btn" id="previewBtn">Explore Interactive Demo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

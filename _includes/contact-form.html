@@ -1,0 +1,65 @@
+<!-- Contact & Start Building Form Section -->
+<section id="contact">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge-pill-glow mb-2"><i class="fas fa-paper-plane"></i> GET STARTED TODAY</span>
+            <h2 class="section-heading">Ready to Launch Your Next Website?</h2>
+            <p class="section-subheading text-muted-custom">
+                Send us a message for enterprise agency onboarding, or request instant beta access to Meriwebs Pro.
+            </p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <form id="contactForm" class="p-4 p-md-5 rounded-4" style="background: rgba(13, 19, 34, 0.8); border: 1px solid var(--mw-border-glass); box-shadow: var(--mw-shadow-glow);">
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-6">
+                            <label for="name" class="form-label small text-uppercase text-muted fw-bold">Your Name *</label>
+                            <input class="form-control" id="name" type="text" placeholder="e.g. Alex Rivera" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label for="email" class="form-label small text-uppercase text-muted fw-bold">Email Address *</label>
+                            <input class="form-control" id="email" type="email" placeholder="e.g. alex@company.com" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label for="phone" class="form-label small text-uppercase text-muted fw-bold">Phone / Telegram (Optional)</label>
+                            <input class="form-control" id="phone" type="tel" placeholder="e.g. +1 555 123 4567" />
+                        </div>
+                        <div class="col-md-6">
+                            <label for="intent" class="form-label small text-uppercase text-muted fw-bold">What are you building? *</label>
+                            <select class="form-control" id="intent" style="background-color: #0F172A;" required>
+                                <option value="SaaS Startup Website">SaaS Startup Website</option>
+                                <option value="Agency Studio / Client Portfolio">Agency Studio / Client Portfolio</option>
+                                <option value="E-Commerce Store">E-Commerce Store</option>
+                                <option value="Personal Blog / Portfolio">Personal Blog / Portfolio</option>
+                                <option value="Other / Custom Enterprise">Other / Custom Enterprise</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label for="message" class="form-label small text-uppercase text-muted fw-bold">Your Message / Project Details *</label>
+                            <textarea class="form-control" id="message" rows="4" placeholder="Tell us about your website goals, design preferences, or team needs..." required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <button class="btn btn-mw-primary w-100 py-3" id="submitButton" type="submit">
+                            <i class="fas fa-rocket me-2"></i> Submit Request & Activate Free Trial
+                        </button>
+                        <p class="small text-muted mt-3 mb-0"><i class="fas fa-lock me-1"></i> No credit card required. Instant activation.</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Toast Notification -->
+    <div id="mwToast" class="mw-toast">
+        <div class="toast-icon">
+            <i class="fas fa-check"></i>
+        </div>
+        <div class="toast-body">
+            <h6>Request Received!</h6>
+            <p id="toastMessageText">Welcome to Meriwebs. Check your inbox for your beta activation link.</p>
+        </div>
+    </div>
+</section>

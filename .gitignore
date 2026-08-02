@@ -1,0 +1,15 @@
+# Jekyll / GitHub Pages build output
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+.jekyll-test
+
+# Bundler / Ruby
+.bundle/
+vendor/
+Gemfile.lock
+
+# OS metadata
+.DS_Store
+Thumbs.db

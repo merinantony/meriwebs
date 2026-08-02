@@ -1,0 +1,47 @@
+<!-- Template Library & Showcase Section -->
+<section id="portfolio">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge-pill-glow mb-2"><i class="fas fa-layer-group"></i> TEMPLATE SHOWCASE</span>
+            <h2 class="section-heading">Designed to Impress and Convert</h2>
+            <p class="section-subheading text-muted-custom">
+                Explore our library of pixel-perfect templates, ready for instant customization.
+            </p>
+        </div>
+
+        <!-- Interactive Category Filters -->
+        <div class="template-filters" id="templateFilterTabs">
+            <button class="btn-template-filter active" data-filter="all">All Templates</button>
+            <button class="btn-template-filter" data-filter="saas">SaaS & AI</button>
+            <button class="btn-template-filter" data-filter="ecommerce">E-Commerce</button>
+            <button class="btn-template-filter" data-filter="portfolio">Portfolio</button>
+            <button class="btn-template-filter" data-filter="agency">Agency</button>
+        </div>
+
+        <!-- Dynamic Template Cards Grid -->
+        <div class="row g-4" id="templateGrid">
+            {% for t in site.data.templates %}
+            <div class="col-lg-4 col-md-6 template-card-item" data-category="{{ t.tag }}">
+                <div class="portfolio-item">
+                    <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal{{ t.id }}">
+                        <div class="portfolio-hover">
+                            <div class="portfolio-hover-content text-center">
+                                <i class="fas fa-expand-alt fa-2x mb-2 d-block"></i>
+                                <span class="fw-bold">Preview Template</span>
+                            </div>
+                        </div>
+                        <img class="img-fluid" src="{{ t.image | relative_url }}" alt="{{ t.name }}" />
+                    </a>
+                    <div class="portfolio-caption">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <div class="portfolio-caption-heading">{{ t.name }}</div>
+                            <span class="badge" style="background: rgba(139, 92, 246, 0.2); color: #C4B5FD; font-size: 0.7rem;">{{ t.category }}</span>
+                        </div>
+                        <div class="portfolio-caption-subheading text-muted">{{ t.tagline }}</div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
