@@ -1,161 +1,408 @@
-<!DOCTYPE html>
-<html lang="en">
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="cyan">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <meta name="description" content="Meriwebs — Next-Generation AI & Visual Website Builder Platform. Create stunning websites without code." />
-    <meta name="author" content="Meriwebs Team" />
-    <title>Meriwebs — Next-Gen AI & Visual Website Builder Platform service</title>
+    <meta name="description" content="HD Interactive 3D & WebGL Creative Engineer Portfolio inspired by David Heckhoff. Experience full-stack web applications, interactive canvas graphics, and modern UI systems." />
+    <meta name="keywords" content="Portfolio, WebGL, Creative Technologist, Three.js, Full Stack Developer, Interactive Website" />
+    <meta name="author" content="Merin Antony" />
+    <title>Creative Technologist & WebGL Engineer — Interactive Portfolio</title>
     
-    <!-- Favicon-->
-    <link rel="icon" type="image/png" href="assets/img/logo-icon.png" />
-    <!-- Font Awesome icons (free version)-->
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/img/butterfly-logo.png" />
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome icons -->
     <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
-    <!-- Core theme CSS (includes Bootstrap)-->
+
+    <!-- Bootstrap 5 CSS -->
     <link href="css/styles.css" rel="stylesheet" />
-    <!-- Meriwebs Premium Design System CSS -->
+    <!-- David Heckhoff Style HD Cyber Design System -->
     <link href="css/meriwebs-premium.css" rel="stylesheet" />
 </head>
-<body id="page-top">
-    <!-- Navigation-->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
-        <div class="container">
-            <a class="navbar-brand" href="#page-top">
-                <img src="assets/img/logo-icon.png" alt="Meriwebs Logo" />
-                <span>MERIWEBS</span>
+<body>
+
+    <!-- Butterfly Cursor -->
+    <div id="butterfly-cursor" aria-hidden="true">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" class="butterfly-svg">
+            <!-- Top-left wing -->
+            <path d="M40 40 Q20 10 5 20 Q0 30 10 38 Q25 45 40 40Z" fill="url(#wingBlue1)" opacity="0.95"/>
+            <path d="M40 40 Q28 18 15 22 Q8 30 15 37 Q28 43 40 40Z" fill="url(#wingBlue2)" opacity="0.7"/>
+            <!-- Top-right wing -->
+            <path d="M40 40 Q60 10 75 20 Q80 30 70 38 Q55 45 40 40Z" fill="url(#wingBlue1)" opacity="0.95"/>
+            <path d="M40 40 Q52 18 65 22 Q72 30 65 37 Q52 43 40 40Z" fill="url(#wingBlue2)" opacity="0.7"/>
+            <!-- Bottom-left wing -->
+            <path d="M40 40 Q18 55 8 70 Q15 80 28 75 Q38 65 40 40Z" fill="url(#wingPurple1)" opacity="0.95"/>
+            <path d="M40 40 Q24 58 18 70 Q23 77 32 73 Q38 62 40 40Z" fill="url(#wingPurple2)" opacity="0.7"/>
+            <!-- Bottom-right wing -->
+            <path d="M40 40 Q62 55 72 70 Q65 80 52 75 Q42 65 40 40Z" fill="url(#wingPurple1)" opacity="0.95"/>
+            <path d="M40 40 Q56 58 62 70 Q57 77 48 73 Q42 62 40 40Z" fill="url(#wingPurple2)" opacity="0.7"/>
+            <!-- Body -->
+            <ellipse cx="40" cy="40" rx="2.5" ry="10" fill="#1a0a2e"/>
+            <defs>
+                <linearGradient id="wingBlue1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#1a3aff"/>
+                    <stop offset="100%" style="stop-color:#0a1a8f"/>
+                </linearGradient>
+                <linearGradient id="wingBlue2" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#4a6fff"/>
+                    <stop offset="100%" style="stop-color:#1a3aff"/>
+                </linearGradient>
+                <linearGradient id="wingPurple1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#7b2fff"/>
+                    <stop offset="100%" style="stop-color:#4a0080"/>
+                </linearGradient>
+                <linearGradient id="wingPurple2" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#9b4fff"/>
+                    <stop offset="100%" style="stop-color:#7b2fff"/>
+                </linearGradient>
+            </defs>
+        </svg>
+    </div>
+    <div id="cursor-trail-container" aria-hidden="true"></div>
+
+    <!-- Interactive HTML5 Hero Canvas Background -->
+    <canvas id="hero-canvas"></canvas>
+
+    <!-- Floating Navigation Bar -->
+    <nav class="navbar-custom" id="mainNav">
+        <div class="d-flex align-items-center justify-content-between">
+            <a class="navbar-brand-logo" href="#hero">
+                <img src="assets/img/butterfly-logo.png" alt="Logo" class="brand-butterfly-logo" />
+                <div>
+                    <div style="line-height: 1.1;">PORTFOLIO</div>
+                    <div class="status-indicator mt-1">
+                        <span class="status-dot"></span>
+                        <span>AVAILABLE FOR HIRE</span>
+                    </div>
+                </div>
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-                Menu
-                <i class="fas fa-bars ms-1"></i>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarResponsive">
-                <ul class="navbar-nav text-uppercase ms-auto py-4 py-lg-0 align-items-lg-center">
-                    <li class="nav-item"><a class="nav-link" href="#interactive-builder-section">Builder</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#portfolio">Templates</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#stats">Stats</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#about">Story</a></li>
-                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
-                        <a class="btn btn-nav-cta" href="#contact">Start Building Free</a>
-                    </li>
-                </ul>
+
+            <!-- Desktop Nav Links -->
+            <div class="nav-links-wrapper">
+                <a class="nav-link-item active" href="#hero">Home</a>
+                <a class="nav-link-item" href="#playground">Playground</a>
+                <a class="nav-link-item" href="#projects">Works</a>
+                <a class="nav-link-item" href="#skills">Skills</a>
+                <a class="nav-link-item" href="#experience">Timeline</a>
+                <a class="nav-link-item" href="#contact">Contact</a>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="nav-actions">
+                <button class="btn-icon-glass" id="audio-toggle-btn" title="Toggle Sound FX">
+                    <i class="fas fa-volume-mute" id="audio-icon"></i>
+                </button>
+
+                <div class="cmd-badge trigger-cmd" title="Open Command Palette (Ctrl+K)">
+                    <i class="fas fa-terminal"></i>
+                    <span>⌘K</span>
+                </div>
+
+                <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle Navigation">
+                    <i class="fas fa-bars"></i>
+                </button>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <header class="hero-section" id="hero">
-        <div class="hero-glow-sphere sphere-1"></div>
-        <div class="hero-glow-sphere sphere-2"></div>
-        <div class="container relative-z">
-            <div class="row align-items-center min-vh-hero">
-                <div class="col-lg-6 text-center text-lg-start mb-5 mb-lg-0">
-                    <div class="badge-pill-glow mb-3">
-                        <span class="badge-dot"></span>
-                        <span>NEXT-GEN AI & VISUAL WEBSITE BUILDER</span>
-                    </div>
-                    <h1 class="hero-title mb-4">
-                        Build <span class="gradient-text">Breathtaking Websites</span> Without Code or Limits.
-                    </h1>
-                    <p class="hero-subtitle mb-4">
-                        Experience true visual CSS Flexbox freedom combined with AI layout generation. Publish production-ready, SEO-optimized responsive web apps in minutes.
-                    </p>
-                    <div class="hero-cta-group d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-3 mb-5">
-                        <a class="btn btn-mw-primary btn-lg" href="#interactive-builder-section">
-                            <i class="fas fa-magic me-2"></i> Try Interactive Builder
-                        </a>
-                        <a class="btn btn-mw-secondary btn-lg" href="#portfolio">
-                            <i class="fas fa-layer-group me-2"></i> View 100+ Templates
-                        </a>
-                    </div>
-                    <div class="hero-trust d-flex align-items-center justify-content-center justify-content-lg-start gap-4">
-                        <div class="trust-item">
-                            <h4 class="trust-num mb-0">500k+</h4>
-                            <span class="trust-label">Sites Published</span>
-                        </div>
-                        <div class="trust-divider"></div>
-                        <div class="trust-item">
-                            <h4 class="trust-num mb-0">99.99%</h4>
-                            <span class="trust-label">Edge CDN Uptime</span>
-                        </div>
-                        <div class="trust-divider"></div>
-                        <div class="trust-item">
-                            <h4 class="trust-num mb-0">4.9/5</h4>
-                            <span class="trust-label">Creator Rating</span>
-                        </div>
-                    </div>
+    <!-- Mobile Drawer Overlay -->
+    <div class="mobile-drawer" id="mobile-drawer">
+        <a class="nav-link-item" href="#hero">Home</a>
+        <a class="nav-link-item" href="#playground">Playground</a>
+        <a class="nav-link-item" href="#projects">Works</a>
+        <a class="nav-link-item" href="#skills">Skills</a>
+        <a class="nav-link-item" href="#experience">Timeline</a>
+        <a class="nav-link-item" href="#contact">Contact</a>
+    </div>
+
+    <!-- Hero Section - David Heckhoff Style (Light) -->
+    <header class="hero-section hero-light" id="hero">
+        <div class="hero-light-inner">
+            <!-- Left: Text Content -->
+            <div class="hero-left-col">
+                <div class="hero-greeting-badge">
+                    <span class="badge-dot"></span>
+                    <span>Available for hire</span>
                 </div>
-                <div class="col-lg-6">
-                    <div class="hero-mockup-container">
-                        <div class="mockup-frame-glow"></div>
-                        <img class="img-fluid rounded-4 shadow-mockup" src="assets/img/hero-mockup.png" alt="Meriwebs AI Visual Builder Editor Showcase" />
-                        <div class="floating-badge badge-top-right">
-                            <i class="fas fa-bolt text-warning me-2"></i> AI Layout Generation Ready
-                        </div>
-                        <div class="floating-badge badge-bottom-left">
-                            <i class="fas fa-check-circle text-success me-2"></i> Zero Code • 100% Custom CSS
-                        </div>
+
+                <h1 class="hero-name-title">
+                    Merin<br>
+                    Antony
+                </h1>
+
+                <div class="hero-role-badge">
+                    <i class="fas fa-laptop-code me-2"></i>SENIOR SOFTWARE DEVELOPER
+                </div>
+
+                <p class="hero-light-subtext">
+                    Crafting beautiful, high-performance web experiences with clean code &amp; modern UI design.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a href="#projects" class="btn-hero-primary" id="hero-cta-projects">
+                        <span>View My Work</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#contact" class="btn-hero-outline" id="hero-cta-contact">
+                        <i class="fas fa-envelope me-2"></i>Get In Touch
+                    </a>
+                </div>
+
+                <div class="hero-stats-row mt-5">
+                    <div class="hero-stat">
+                        <span class="hero-stat-num">5+</span>
+                        <span class="hero-stat-lbl">Years Exp.</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-num">45+</span>
+                        <span class="hero-stat-lbl">Projects</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-num">100%</span>
+                        <span class="hero-stat-lbl">Satisfaction</span>
                     </div>
                 </div>
             </div>
+
+            <!-- Right: Animated Avatar Scene -->
+            <div class="hero-right-col">
+                <!-- Floating tech badges -->
+                <div class="floating-badge badge-top-left">
+                    <i class="fab fa-js-square text-warning me-1"></i> JavaScript
+                </div>
+                <div class="floating-badge badge-top-right">
+                    <i class="fab fa-react text-info me-1"></i> React
+                </div>
+                <div class="floating-badge badge-mid-right">
+                    <i class="fas fa-code text-success me-1"></i> Full Stack
+                </div>
+                <div class="floating-badge badge-bottom-left">
+                    <i class="fab fa-python text-warning me-1"></i> Python
+                </div>
+
+                <!-- Avatar Scene Container -->
+                <div class="hero-avatar-scene">
+                    <div class="scene-bg-blob"></div>
+                    <img
+                        src="assets/img/merin-avatar.png"
+                        alt="Merin Antony - Senior Software Developer"
+                        class="hero-scene-avatar"
+                        id="hero-avatar"
+                    />
+                    <!-- Floating decorative elements -->
+                    <div class="deco-code-block">
+                        <span class="deco-code-line"><span class="deco-keyword">const</span> merin = {</span>
+                        <span class="deco-code-line">&nbsp;&nbsp;role: <span class="deco-string">"SDE"</span>,</span>
+                        <span class="deco-code-line">&nbsp;&nbsp;coffee: <span class="deco-bool">true</span></span>
+                        <span class="deco-code-line">}</span>
+                    </div>
+                    <div class="deco-notification">
+                        <i class="fas fa-check-circle text-success me-2"></i> Build succeeded!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="hero-scroll-indicator">
+            <div class="scroll-line"></div>
+            <span>SCROLL</span>
         </div>
     </header>
 
-    <!-- Interactive Builder Section -->
-    <section class="builder-section" id="interactive-builder-section">
-        <div class="container">
-            <div class="text-center mb-5">
-                <span class="badge-pill-glow mb-2"><i class="fas fa-sliders-h"></i> LIVE INTERACTIVE DEMO</span>
-                <h2 class="section-heading">Experience the Meriwebs Canvas</h2>
-                <p class="section-subheading text-muted-custom">
-                    Test our real-time viewport switching, theme presets, and AI typewriter generator directly on this page.
-                </p>
+    <!-- Interactive Canvas Sandbox Section -->
+    <section class="playground-section" id="playground">
+        <div class="container relative-z">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-sliders me-2"></i> REAL-TIME GRAPHICS ENGINE</span>
+                <h2 class="section-title">Interactive <span class="gradient-text">Canvas Sandbox</span></h2>
+                <p class="text-muted">Manipulate live particle wave physics, distortion frequencies, and color spectra in real time.</p>
             </div>
 
-            <div class="builder-playground-card">
-                <div class="builder-toolbar d-flex flex-wrap align-items-center justify-content-between p-3 gap-3">
-                    <div class="d-flex align-items-center gap-2">
-                        <span class="toolbar-label me-2"><i class="fas fa-desktop me-1"></i> VIEWPORT:</span>
-                        <button class="btn btn-sm btn-viewport active" data-viewport="desktop" title="Desktop Viewport">
-                            <i class="fas fa-laptop"></i> Desktop
-                        </button>
-                        <button class="btn btn-sm btn-viewport" data-viewport="tablet" title="Tablet Viewport">
-                            <i class="fas fa-tablet-alt"></i> Tablet
-                        </button>
-                        <button class="btn btn-sm btn-viewport" data-viewport="mobile" title="Mobile Viewport">
-                            <i class="fas fa-mobile-alt"></i> Mobile
-                        </button>
+            <div class="playground-container">
+                <canvas id="playground-canvas"></canvas>
+
+                <div class="playground-controls">
+                    <div class="control-group">
+                        <span class="control-label">WAVE SPEED</span>
+                        <input type="range" min="0.005" max="0.08" step="0.005" value="0.02" class="cyber-slider" id="slider-speed" />
                     </div>
-                    <div class="d-flex align-items-center gap-2">
-                        <span class="toolbar-label me-2"><i class="fas fa-palette me-1"></i> THEME PRESET:</span>
-                        <button class="btn btn-sm btn-preset active" data-preset="cyber">Cyber Dark</button>
-                        <button class="btn btn-sm btn-preset" data-preset="glass">Glassmorphism</button>
-                        <button class="btn btn-sm btn-preset" data-preset="neon">Neon Glow</button>
-                        <button class="btn btn-sm btn-preset" data-preset="minimal">Minimalist</button>
+
+                    <div class="control-group">
+                        <span class="control-label">FREQUENCY</span>
+                        <input type="range" min="0.002" max="0.03" step="0.002" value="0.01" class="cyber-slider" id="slider-wave" />
+                    </div>
+
+                    <div class="control-group">
+                        <span class="control-label">THEMES</span>
+                        <button class="btn btn-sm btn-outline-info rounded-pill trigger-cmd" data-action="theme-cyan">Cyan</button>
+                        <button class="btn btn-sm btn-outline-primary rounded-pill trigger-cmd" data-action="theme-violet">Violet</button>
+                        <button class="btn btn-sm btn-outline-success rounded-pill trigger-cmd" data-action="theme-emerald">Emerald</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects-section" id="projects">
+        <div class="container relative-z">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-layer-group me-2"></i> SELECTED WORKS</span>
+                <h2 class="section-title">Featured <span class="gradient-text">Project Showcase</span></h2>
+                <p class="text-muted">Explore high-definition web applications built with modern 3D graphics, AI analytics, and clean code.</p>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="filter-pills">
+                <button class="filter-btn active" data-filter="all">All Works</button>
+                <button class="filter-btn" data-filter="webgl">WebGL & 3D</button>
+                <button class="filter-btn" data-filter="ai">AI & Machine Learning</button>
+                <button class="filter-btn" data-filter="fullstack">Full-Stack Apps</button>
+            </div>
+
+            <!-- Project Cards Grid -->
+            <div class="row">
+                <!-- Project 1: WebGL Audio Visualizer -->
+                <div class="col-lg-4 col-md-6 project-card-perspective" data-category="webgl">
+                    <div class="project-card-3d">
+                        <div class="project-img-wrapper">
+                            <span class="project-overlay-badge">Three.js • WebGL</span>
+                            <img src="assets/img/portfolio/project-webgl.png" alt="WebGL Spatial Audio Visualizer" class="project-img" />
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">Spatial Audio Visualizer</h3>
+                            <p class="project-desc">Real-time 3D sound wave frequency rendering engine using Three.js custom GLSL shaders and Web Audio API.</p>
+                            <div class="tech-tag-group">
+                                <span class="tech-tag">Three.js</span>
+                                <span class="tech-tag">GLSL Shaders</span>
+                                <span class="tech-tag">Web Audio</span>
+                            </div>
+                            <div class="project-actions">
+                                <a href="#contact" class="link-glow">Live Demo <i class="fas fa-arrow-up-right-from-square"></i></a>
+                                <span class="font-code text-muted fs-7">⭐ 420 Stars</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="builder-ai-bar p-3 d-flex flex-wrap align-items-center justify-content-between gap-3">
-                    <div class="d-flex align-items-center flex-grow-1 gap-2">
-                        <i class="fas fa-robot text-purple fs-5"></i>
-                        <input type="text" id="aiPromptInput" class="form-control form-control-sm ai-input" value="Generate an AI-powered SaaS hero section for a developer tool..." readonly />
+                <!-- Project 2: AI Neural Analytics Dashboard -->
+                <div class="col-lg-4 col-md-6 project-card-perspective" data-category="ai">
+                    <div class="project-card-3d">
+                        <div class="project-img-wrapper">
+                            <span class="project-overlay-badge">AI • Analytics</span>
+                            <img src="assets/img/portfolio/project-ai.png" alt="AI Neural Analytics Dashboard" class="project-img" />
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">Neural Analytics Platform</h3>
+                            <p class="project-desc">Enterprise real-time predictive data dashboard with AI sentiment analysis and streaming WebSocket metrics.</p>
+                            <div class="tech-tag-group">
+                                <span class="tech-tag">Next.js</span>
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">TensorFlow</span>
+                            </div>
+                            <div class="project-actions">
+                                <a href="#contact" class="link-glow">Live Demo <i class="fas fa-arrow-up-right-from-square"></i></a>
+                                <span class="font-code text-muted fs-7">⭐ 580 Stars</span>
+                            </div>
+                        </div>
                     </div>
-                    <button class="btn btn-sm btn-mw-primary px-3" id="btnRunAiDemo">
-                        <i class="fas fa-magic me-1"></i> AI Generate
-                    </button>
                 </div>
 
-                <div class="builder-canvas-area p-4 d-flex justify-content-center">
-                    <div class="builder-preview-frame viewport-desktop" id="builderPreviewFrame">
-                        <div class="preview-inner preset-cyber" id="previewInner">
-                            <div class="p-4 p-md-5 text-center">
-                                <span class="badge-pill-glow mb-3" id="previewPill">MERIWEBS TEMPLATE ALPHA</span>
-                                <h3 class="fw-bold mb-3" id="previewHeading">Design Without Boundaries</h3>
-                                <p class="text-muted-custom mb-4 mx-auto" style="max-width: 500px;" id="previewText">
-                                    Launch beautiful websites with clean HTML5 code, supercharged SEO, and instant global CDN delivery.
-                                </p>
-                                <a href="#contact" class="btn btn-mw-secondary" id="previewBtn">Explore Interactive Demo</a>
+                <!-- Project 3: Cyberpunk 3D E-Commerce Platform -->
+                <div class="col-lg-4 col-md-6 project-card-perspective" data-category="fullstack">
+                    <div class="project-card-3d">
+                        <div class="project-img-wrapper">
+                            <span class="project-overlay-badge">Full-Stack • 3D</span>
+                            <img src="assets/img/portfolio/project-ecommerce.png" alt="3D Cyberpunk E-Commerce" class="project-img" />
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">Cyberpunk 3D E-Commerce</h3>
+                            <p class="project-desc">Next-generation digital storefront with interactive 3D product customization, AR view, and instant checkout.</p>
+                            <div class="tech-tag-group">
+                                <span class="tech-tag">React</span>
+                                <span class="tech-tag">Three.js</span>
+                                <span class="tech-tag">Node.js</span>
+                            </div>
+                            <div class="project-actions">
+                                <a href="#contact" class="link-glow">Live Demo <i class="fas fa-arrow-up-right-from-square"></i></a>
+                                <span class="font-code text-muted fs-7">⭐ 390 Stars</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4: Next-Gen SaaS Workflow Builder -->
+                <div class="col-lg-4 col-md-6 project-card-perspective" data-category="fullstack">
+                    <div class="project-card-3d">
+                        <div class="project-img-wrapper">
+                            <span class="project-overlay-badge">SaaS • Canvas</span>
+                            <img src="assets/img/portfolio/project-saas.png" alt="SaaS Visual Canvas Builder" class="project-img" />
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">SaaS Workflow Engine</h3>
+                            <p class="project-desc">Node-based visual automation builder canvas supporting live execution logs and WebAssembly compilation.</p>
+                            <div class="tech-tag-group">
+                                <span class="tech-tag">TypeScript</span>
+                                <span class="tech-tag">Canvas API</span>
+                                <span class="tech-tag">Go</span>
+                            </div>
+                            <div class="project-actions">
+                                <a href="#contact" class="link-glow">Live Demo <i class="fas fa-arrow-up-right-from-square"></i></a>
+                                <span class="font-code text-muted fs-7">⭐ 610 Stars</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5: Web3 Decentralized Crypto Platform -->
+                <div class="col-lg-4 col-md-6 project-card-perspective" data-category="webgl">
+                    <div class="project-card-3d">
+                        <div class="project-img-wrapper">
+                            <span class="project-overlay-badge">Web3 • Crypto</span>
+                            <img src="assets/img/portfolio/project-crypto.png" alt="Decentralized Crypto Exchange" class="project-img" />
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">Decentralized Trading Interface</h3>
+                            <p class="project-desc">High-frequency Web3 trading terminal with live candlestick charting, liquidity analytics, and wallet integration.</p>
+                            <div class="tech-tag-group">
+                                <span class="tech-tag">Ethers.js</span>
+                                <span class="tech-tag">Solidity</span>
+                                <span class="tech-tag">Tailwind</span>
+                            </div>
+                            <div class="project-actions">
+                                <a href="#contact" class="link-glow">Live Demo <i class="fas fa-arrow-up-right-from-square"></i></a>
+                                <span class="font-code text-muted fs-7">⭐ 310 Stars</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6: Immersive WebAR Metaverse Experience -->
+                <div class="col-lg-4 col-md-6 project-card-perspective" data-category="webgl">
+                    <div class="project-card-3d">
+                        <div class="project-img-wrapper">
+                            <span class="project-overlay-badge">WebXR • AR</span>
+                            <img src="assets/img/portfolio/hero-avatar.png" alt="Immersive Metaverse AR" class="project-img" />
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">WebAR Metaverse Companion</h3>
+                            <p class="project-desc">Augmented Reality browser spatial viewer allowing users to project 3D digital sculptures into real environments.</p>
+                            <div class="tech-tag-group">
+                                <span class="tech-tag">WebXR</span>
+                                <span class="tech-tag">A-Frame</span>
+                                <span class="tech-tag">GLTF</span>
+                            </div>
+                            <div class="project-actions">
+                                <a href="#contact" class="link-glow">Live Demo <i class="fas fa-arrow-up-right-from-square"></i></a>
+                                <span class="font-code text-muted fs-7">⭐ 290 Stars</span>
                             </div>
                         </div>
                     </div>
@@ -164,186 +411,129 @@
         </div>
     </section>
 
-    <!-- Features Section -->
-    <section class="features-section" id="features">
-        <div class="container">
-            <div class="text-center mb-5">
-                <span class="badge-pill-glow mb-2"><i class="fas fa-cubes"></i> POWERFUL ARCHITECTURE</span>
-                <h2 class="section-heading">Why Creators Choose Meriwebs</h2>
-                <p class="section-subheading text-muted-custom">
-                    Engineered from the ground up for agencies, SaaS founders, and designers who demand pixel perfection without boilerplate code.
-                </p>
+    <!-- Skills Matrix Section -->
+    <section class="skills-section" id="skills">
+        <div class="container relative-z">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-code me-2"></i> TECHNICAL CAPABILITIES</span>
+                <h2 class="section-title">Skills & <span class="gradient-text">Technology Matrix</span></h2>
+                <p class="text-muted">Mastery across 3D creative frontends, robust backend engines, and cloud architecture.</p>
             </div>
-            <div class="row g-4">
-                <div class="col-lg-4 col-md-6">
-                    <div class="feature-card">
-                        <div class="feature-icon-wrapper"><i class="fas fa-paint-brush"></i></div>
-                        <h4 class="feature-title">Visual CSS Flexbox Freedom</h4>
-                        <p class="feature-desc">No rigid column traps. Customize padding, margins, flex directions, and responsive breakpoints with a visual DOM inspector.</p>
-                        <div class="feature-pill"><i class="fas fa-check me-1"></i> True Flexbox & Grid</div>
-                    </div>
+
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon-box"><i class="fab fa-js"></i></div>
+                    <div class="skill-name">JavaScript & TypeScript</div>
+                    <div class="text-muted fs-7">ESNext, Async/Await, Canvas</div>
+                    <div class="skill-level-bar"><div class="skill-fill" style="width: 98%;"></div></div>
                 </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="feature-card">
-                        <div class="feature-icon-wrapper"><i class="fas fa-magic"></i></div>
-                        <h4 class="feature-title">AI Layout & Copy Engine</h4>
-                        <p class="feature-desc">Prompt entire multi-section layouts, generate SEO-ready product copywriting, and auto-suggest harmonious color palettes in seconds.</p>
-                        <div class="feature-pill"><i class="fas fa-robot me-1"></i> Generative DOM AI</div>
-                    </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon-box"><i class="fas fa-cube"></i></div>
+                    <div class="skill-name">Three.js & WebGL</div>
+                    <div class="text-muted fs-7">GLSL Shaders, Lighting, Mesh</div>
+                    <div class="skill-level-bar"><div class="skill-fill" style="width: 92%;"></div></div>
                 </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="feature-card">
-                        <div class="feature-icon-wrapper"><i class="fas fa-bolt"></i></div>
-                        <h4 class="feature-title">Edge CDN & Zero-Bloat HTML</h4>
-                        <p class="feature-desc">Meriwebs compiles your designs into clean HTML5, CSS3, and ES6. Hosted across 275+ global edge nodes with 99.99% uptime.</p>
-                        <div class="feature-pill"><i class="fas fa-tachometer-alt me-1"></i> 100/100 Core Web Vitals</div>
-                    </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon-box"><i class="fab fa-react"></i></div>
+                    <div class="skill-name">React & Next.js</div>
+                    <div class="text-muted fs-7">Server Components, State, SSR</div>
+                    <div class="skill-level-bar"><div class="skill-fill" style="width: 95%;"></div></div>
                 </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="feature-card">
-                        <div class="feature-icon-wrapper"><i class="fas fa-search-dollar"></i></div>
-                        <h4 class="feature-title">Built-In SEO & Metadata Engine</h4>
-                        <p class="feature-desc">Automated sitemap generation, OpenGraph previews, canonical tags, and structured schema markup to rank #1 on Google.</p>
-                        <div class="feature-pill"><i class="fas fa-chart-line me-1"></i> Schema & OpenGraph</div>
-                    </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon-box"><i class="fab fa-node-js"></i></div>
+                    <div class="skill-name">Node.js & Express</div>
+                    <div class="text-muted fs-7">Microservices, WebSockets, REST</div>
+                    <div class="skill-level-bar"><div class="skill-fill" style="width: 90%;"></div></div>
                 </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="feature-card">
-                        <div class="feature-icon-wrapper"><i class="fas fa-store"></i></div>
-                        <h4 class="feature-title">E-Commerce & Checkout Ready</h4>
-                        <p class="feature-desc">Sell digital products, subscriptions, and physical goods with built-in Stripe, PayPal, and Apple Pay checkouts.</p>
-                        <div class="feature-pill"><i class="fas fa-shopping-cart me-1"></i> Zero Transaction Fees</div>
-                    </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon-box"><i class="fab fa-python"></i></div>
+                    <div class="skill-name">Python & AI</div>
+                    <div class="text-muted fs-7">PyTorch, FastAPI, Data Pipelines</div>
+                    <div class="skill-level-bar"><div class="skill-fill" style="width: 86%;"></div></div>
                 </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="feature-card">
-                        <div class="feature-icon-wrapper"><i class="fas fa-code"></i></div>
-                        <h4 class="feature-title">Full Code Export & Git Sync</h4>
-                        <p class="feature-desc">Never get locked in. Export your clean website codebase anytime or connect directly to your GitHub repository for CI/CD.</p>
-                        <div class="feature-pill"><i class="fas fa-lock-open me-1"></i> 100% Code Ownership</div>
-                    </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon-box"><i class="fas fa-database"></i></div>
+                    <div class="skill-name">PostgreSQL & Redis</div>
+                    <div class="text-muted fs-7">Database Tuning, Caching, ORMs</div>
+                    <div class="skill-level-bar"><div class="skill-fill" style="width: 88%;"></div></div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon-box"><i class="fab fa-docker"></i></div>
+                    <div class="skill-name">Docker & CI/CD</div>
+                    <div class="text-muted fs-7">Containers, GitHub Actions, AWS</div>
+                    <div class="skill-level-bar"><div class="skill-fill" style="width: 84%;"></div></div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon-box"><i class="fas fa-wave-square"></i></div>
+                    <div class="skill-name">Web Audio API</div>
+                    <div class="text-muted fs-7">Synthesis, Spatializer Nodes</div>
+                    <div class="skill-level-bar"><div class="skill-fill" style="width: 90%;"></div></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Templates Gallery Section -->
-    <section class="templates-section" id="portfolio">
-        <div class="container">
-            <div class="text-center mb-5">
-                <span class="badge-pill-glow mb-2"><i class="fas fa-layer-group"></i> TEMPLATE LIBRARY</span>
-                <h2 class="section-heading">Curated 100+ Production Templates</h2>
-                <p class="section-subheading text-muted-custom">
-                    Start with a stunning, high-converting foundation designed for your industry. Fully customizable in Meriwebs.
-                </p>
-                <div class="template-filter-tabs d-flex flex-wrap justify-content-center gap-2 mt-4">
-                    <button class="btn btn-template-filter active" data-filter="all">All Templates (6)</button>
-                    <button class="btn btn-template-filter" data-filter="SaaS & AI">SaaS & AI</button>
-                    <button class="btn btn-template-filter" data-filter="E-Commerce">E-Commerce</button>
-                    <button class="btn btn-template-filter" data-filter="Agency">Agency</button>
-                    <button class="btn btn-template-filter" data-filter="Portfolio & Creative">Portfolio & Creative</button>
-                </div>
+    <!-- Experience Timeline Section -->
+    <section class="timeline-section" id="experience">
+        <div class="container relative-z">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-briefcase me-2"></i> CAREER TRAJECTORY</span>
+                <h2 class="section-title">Work <span class="gradient-text">Experience Timeline</span></h2>
+                <p class="text-muted">A history of engineering leadership and creative web innovation.</p>
             </div>
 
-            <div class="row g-4" id="templateCardGrid">
-                <!-- Template Card 1 -->
-                <div class="col-lg-4 col-md-6 template-card-item" data-category="SaaS & AI">
-                    <div class="portfolio-item">
-                        <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal1">
-                            <div class="portfolio-hover">
-                                <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
-                            </div>
-                            <img class="img-fluid" src="assets/img/portfolio/1.jpg" alt="SaaS Pulse Template" />
-                        </a>
-                        <div class="portfolio-caption">
-                            <span class="category-badge">SaaS & AI</span>
-                            <div class="portfolio-caption-heading">SaaS Pulse</div>
-                            <div class="portfolio-caption-subheading text-muted-custom">AI Startup & Software Landing</div>
+            <div class="timeline-container">
+                <!-- Item 1 -->
+                <div class="timeline-item">
+                    <div class="timeline-node"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-date">2023 — PRESENT</div>
+                        <h3 class="timeline-role">Lead Creative Technologist</h3>
+                        <div class="timeline-company">Aether Interactive Studio</div>
+                        <p class="text-muted fs-7 mb-3">Architected 3D WebGL user interfaces, real-time spatial visualizers, and high-throughput web infrastructure serving 100k+ users.</p>
+                        <div class="d-flex gap-2 flex-wrap">
+                            <span class="tech-tag">Three.js</span>
+                            <span class="tech-tag">Next.js</span>
+                            <span class="tech-tag">WebSockets</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Template Card 2 -->
-                <div class="col-lg-4 col-md-6 template-card-item" data-category="E-Commerce">
-                    <div class="portfolio-item">
-                        <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal2">
-                            <div class="portfolio-hover">
-                                <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
-                            </div>
-                            <img class="img-fluid" src="assets/img/portfolio/2.jpg" alt="LuxeStore Template" />
-                        </a>
-                        <div class="portfolio-caption">
-                            <span class="category-badge">E-Commerce</span>
-                            <div class="portfolio-caption-heading">LuxeStore</div>
-                            <div class="portfolio-caption-subheading text-muted-custom">High-End E-Commerce Storefront</div>
+                <!-- Item 2 -->
+                <div class="timeline-item right">
+                    <div class="timeline-node"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-date">2021 — 2023</div>
+                        <h3 class="timeline-role">Senior Full-Stack Engineer</h3>
+                        <div class="timeline-company">Nexus Digital Labs</div>
+                        <p class="text-muted fs-7 mb-3">Developed cloud analytics microservices, AI-assisted design systems, and responsive web platforms with 99.9% uptime.</p>
+                        <div class="d-flex gap-2 flex-wrap">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">PostgreSQL</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Template Card 3 -->
-                <div class="col-lg-4 col-md-6 template-card-item" data-category="Agency">
-                    <div class="portfolio-item">
-                        <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal3">
-                            <div class="portfolio-hover">
-                                <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
-                            </div>
-                            <img class="img-fluid" src="assets/img/portfolio/3.jpg" alt="Apex Studio Template" />
-                        </a>
-                        <div class="portfolio-caption">
-                            <span class="category-badge">Agency</span>
-                            <div class="portfolio-caption-heading">Apex Studio</div>
-                            <div class="portfolio-caption-subheading text-muted-custom">Creative Agency & Studio Showcase</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Template Card 4 -->
-                <div class="col-lg-4 col-md-6 template-card-item" data-category="Portfolio & Creative">
-                    <div class="portfolio-item">
-                        <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal4">
-                            <div class="portfolio-hover">
-                                <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
-                            </div>
-                            <img class="img-fluid" src="assets/img/portfolio/4.jpg" alt="DevSphere Template" />
-                        </a>
-                        <div class="portfolio-caption">
-                            <span class="category-badge">Portfolio & Creative</span>
-                            <div class="portfolio-caption-heading">DevSphere</div>
-                            <div class="portfolio-caption-subheading text-muted-custom">Developer & Designer Portfolio</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Template Card 5 -->
-                <div class="col-lg-4 col-md-6 template-card-item" data-category="E-Commerce">
-                    <div class="portfolio-item">
-                        <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal5">
-                            <div class="portfolio-hover">
-                                <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
-                            </div>
-                            <img class="img-fluid" src="assets/img/portfolio/5.jpg" alt="GourmetBite Template" />
-                        </a>
-                        <div class="portfolio-caption">
-                            <span class="category-badge">E-Commerce</span>
-                            <div class="portfolio-caption-heading">GourmetBite</div>
-                            <div class="portfolio-caption-subheading text-muted-custom">Restaurant & Online Ordering</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Template Card 6 -->
-                <div class="col-lg-4 col-md-6 template-card-item" data-category="SaaS & AI">
-                    <div class="portfolio-item">
-                        <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal6">
-                            <div class="portfolio-hover">
-                                <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
-                            </div>
-                            <img class="img-fluid" src="assets/img/portfolio/6.jpg" alt="Zenith Cloud Template" />
-                        </a>
-                        <div class="portfolio-caption">
-                            <span class="category-badge">SaaS & AI</span>
-                            <div class="portfolio-caption-heading">Zenith Cloud</div>
-                            <div class="portfolio-caption-subheading text-muted-custom">Cloud Infrastructure & DevOps Landing</div>
+                <!-- Item 3 -->
+                <div class="timeline-item">
+                    <div class="timeline-node"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-date">2019 — 2021</div>
+                        <h3 class="timeline-role">Frontend WebGL Developer</h3>
+                        <div class="timeline-company">Pixelcraft Media</div>
+                        <p class="text-muted fs-7 mb-3">Crafted custom HTML5 canvas games, interactive brand showcases, and award-winning marketing web experiences.</p>
+                        <div class="d-flex gap-2 flex-wrap">
+                            <span class="tech-tag">WebGL</span>
+                            <span class="tech-tag">GSAP</span>
+                            <span class="tech-tag">CSS3</span>
                         </div>
                     </div>
                 </div>
@@ -351,488 +541,148 @@
         </div>
     </section>
 
-    <!-- Stats Section -->
-    <section class="stats-section" id="stats">
-        <div class="container">
-            <div class="row g-4 text-center mb-5">
-                <div class="col-lg-3 col-6">
-                    <div class="stat-card">
-                        <h3 class="stat-number" data-target="500000">0</h3>
-                        <p class="stat-label">Websites Published</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-6">
-                    <div class="stat-card">
-                        <h3 class="stat-number" data-target="100">0</h3>
-                        <p class="stat-label">Starter Templates</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-6">
-                    <div class="stat-card">
-                        <h3 class="stat-number" data-target="275">0</h3>
-                        <p class="stat-label">Global Edge Nodes</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-6">
-                    <div class="stat-card">
-                        <h3 class="stat-number" data-target="50000">0</h3>
-                        <p class="stat-label">Agency Creators</p>
-                    </div>
-                </div>
-            </div>
-            <div class="text-center mt-5">
-                <p class="small text-muted text-uppercase fw-bold mb-4">POWERING PRODUCTION SITES ACROSS TOP PLATFORMS & TEAMS</p>
-                <div class="d-flex flex-wrap align-items-center justify-content-center gap-5 opacity-75">
-                    <img src="assets/img/logos/microsoft.svg" alt="Microsoft Logo" style="height: 30px;" />
-                    <img src="assets/img/logos/google.svg" alt="Google Logo" style="height: 30px;" />
-                    <img src="assets/img/logos/ibm.svg" alt="IBM Logo" style="height: 30px;" />
-                    <img src="assets/img/logos/facebook.svg" alt="Facebook Logo" style="height: 30px;" />
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Pricing Section -->
-    <section id="pricing">
-        <div class="container">
-            <div class="text-center mb-5">
-                <span class="badge-pill-glow mb-2"><i class="fas fa-tags"></i> SIMPLE PRICING</span>
-                <h2 class="section-heading">Predictable Plans for Every Creator</h2>
-                <p class="section-subheading text-muted-custom">
-                    Start for free, upgrade when you're ready to publish custom domains and scale.
-                </p>
-            </div>
-
-            <div class="pricing-billing-toggle">
-                <span class="billing-label active" id="labelMonthly">Monthly Billing</span>
-                <input type="checkbox" id="billingToggle" class="switch-checkbox" aria-label="Toggle annual billing" />
-                <span class="billing-label" id="labelAnnual">Annual Billing <span class="save-badge ms-1">SAVE 20%</span></span>
-            </div>
-
-            <div class="row g-4 align-items-stretch">
-                <!-- Starter Plan -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="pricing-card">
-                        <h4 class="pricing-title">Starter</h4>
-                        <p class="pricing-subtitle">Ideal for hobby projects & testing</p>
-                        <div class="pricing-price" data-monthly="0" data-annual="0">$0</div>
-                        <div class="pricing-period">Forever Free</div>
-                        <ul class="pricing-features-list">
-                            <li><i class="fas fa-check"></i> 2 Published Websites</li>
-                            <li><i class="fas fa-check"></i> 50+ Starter Templates</li>
-                            <li><i class="fas fa-check"></i> Meriwebs.site Subdomain</li>
-                            <li><i class="fas fa-check"></i> Standard Global Hosting</li>
-                            <li class="disabled"><i class="fas fa-times"></i> AI Assistant Prompts</li>
-                            <li class="disabled"><i class="fas fa-times"></i> Custom Domain Support</li>
-                            <li class="disabled"><i class="fas fa-times"></i> White-label Export</li>
-                        </ul>
-                        <a href="#contact" class="btn btn-mw-secondary w-100 text-center">Start Free Now</a>
+    <!-- Statistics HUD Counter -->
+    <section class="stats-section">
+        <div class="container relative-z">
+            <div class="row">
+                <div class="col-6 col-md-3">
+                    <div class="stat-counter-box">
+                        <div class="stat-number gradient-text">5+</div>
+                        <div class="stat-label">Years Experience</div>
                     </div>
                 </div>
 
-                <!-- Pro Creator Plan -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="pricing-card featured">
-                        <span class="popular-tag">MOST POPULAR</span>
-                        <h4 class="pricing-title">Pro Creator</h4>
-                        <p class="pricing-subtitle">For freelancers, founders, and growing brands</p>
-                        <div class="pricing-price" data-monthly="19" data-annual="15">$19</div>
-                        <div class="pricing-period">per month, billed annually</div>
-                        <ul class="pricing-features-list">
-                            <li><i class="fas fa-check"></i> 10 Published Websites</li>
-                            <li><i class="fas fa-check"></i> All 100+ Premium Templates</li>
-                            <li><i class="fas fa-check"></i> Connect Custom Domains</li>
-                            <li><i class="fas fa-check"></i> Unlimited AI Design & Copy Prompts</li>
-                            <li><i class="fas fa-check"></i> Built-in SEO & Analytics Dashboard</li>
-                            <li><i class="fas fa-check"></i> E-Commerce Checkout Integration</li>
-                            <li class="disabled"><i class="fas fa-times"></i> White-label Export</li>
-                        </ul>
-                        <a href="#contact" class="btn btn-mw-primary w-100 text-center">Launch Pro Trial</a>
+                <div class="col-6 col-md-3">
+                    <div class="stat-counter-box">
+                        <div class="stat-number gradient-text">45+</div>
+                        <div class="stat-label">Projects Shipped</div>
                     </div>
                 </div>
 
-                <!-- Agency & Scale Plan -->
-                <div class="col-lg-4 col-md-12">
-                    <div class="pricing-card">
-                        <h4 class="pricing-title">Agency & Scale</h4>
-                        <p class="pricing-subtitle">For studios, teams, and high-traffic sites</p>
-                        <div class="pricing-price" data-monthly="49" data-annual="39">$49</div>
-                        <div class="pricing-period">per month, billed annually</div>
-                        <ul class="pricing-features-list">
-                            <li><i class="fas fa-check"></i> Unlimited Published Websites</li>
-                            <li><i class="fas fa-check"></i> All Pro Creator Features</li>
-                            <li><i class="fas fa-check"></i> Dedicated Edge CDN Priority</li>
-                            <li><i class="fas fa-check"></i> White-label Client Portal & Export</li>
-                            <li><i class="fas fa-check"></i> Team Workspace Collaboration (5 seats)</li>
-                            <li><i class="fas fa-check"></i> REST API & Custom Webhooks</li>
-                            <li><i class="fas fa-check"></i> 24/7 Priority Founder Support</li>
-                        </ul>
-                        <a href="#contact" class="btn btn-mw-secondary w-100 text-center">Contact Agency Team</a>
+                <div class="col-6 col-md-3">
+                    <div class="stat-counter-box">
+                        <div class="stat-number gradient-text">99.8%</div>
+                        <div class="stat-label">Code Coverage</div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="stat-counter-box">
+                        <div class="stat-number gradient-text">120k+</div>
+                        <div class="stat-label">Monthly Active Users</div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- About Timeline Section -->
-    <section id="about">
-        <div class="container">
-            <div class="text-center mb-5">
-                <span class="badge-pill-glow mb-2"><i class="fas fa-history"></i> OUR JOURNEY</span>
-                <h2 class="section-heading">How Meriwebs Began</h2>
-                <p class="section-subheading text-muted-custom">
-                    From a bold idea to powering over 500,000 modern web creations worldwide.
-                </p>
+    <!-- Contact & Terminal Section -->
+    <section class="contact-section" id="contact">
+        <div class="container relative-z">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-paper-plane me-2"></i> GET IN TOUCH</span>
+                <h2 class="section-title">Initiate <span class="gradient-text">Contact</span></h2>
+                <p class="text-muted">Available for freelance web engineering projects, technical consultations, and full-time creative roles.</p>
             </div>
-            <ul class="timeline">
-                <li>
-                    <div class="timeline-image"><img class="rounded-circle img-fluid" src="assets/img/about/1.jpg" alt="2021 The Vision" /></div>
-                    <div class="timeline-panel">
-                        <div class="timeline-heading">
-                            <h4>2021</h4>
-                            <h4 class="subheading">The Vision & Prototype</h4>
-                        </div>
-                        <div class="timeline-body"><p class="text-muted">Born out of frustration with clunky, rigid website builders. Our founders set out to build an editor that combines true CSS Flexbox freedom with zero-code drag-and-drop simplicity.</p></div>
-                    </div>
-                </li>
-                <li class="timeline-inverted">
-                    <div class="timeline-image"><img class="rounded-circle img-fluid" src="assets/img/about/2.jpg" alt="2022 AI Engine Alpha" /></div>
-                    <div class="timeline-panel">
-                        <div class="timeline-heading">
-                            <h4>2022</h4>
-                            <h4 class="subheading">AI Layout Engine Alpha</h4>
-                        </div>
-                        <div class="timeline-body"><p class="text-muted">We integrated generative AI directly into the DOM canvas. For the first time, creators could prompt entire hero sections, pricing tables, and responsive layouts in plain English.</p></div>
-                    </div>
-                </li>
-                <li>
-                    <div class="timeline-image"><img class="rounded-circle img-fluid" src="assets/img/about/3.jpg" alt="2024 Global Beta Launch" /></div>
-                    <div class="timeline-panel">
-                        <div class="timeline-heading">
-                            <h4>2024</h4>
-                            <h4 class="subheading">Global Beta & 50,000 Sites</h4>
-                        </div>
-                        <div class="timeline-body"><p class="text-muted">Our public beta exploded across design and developer communities. Over 50,000 agencies, freelancers, and startups launched their production websites on our edge-CDN network.</p></div>
-                    </div>
-                </li>
-                <li class="timeline-inverted">
-                    <div class="timeline-image"><img class="rounded-circle img-fluid" src="assets/img/about/4.jpg" alt="Today Next-Gen Web Creation" /></div>
-                    <div class="timeline-panel">
-                        <div class="timeline-heading">
-                            <h4>Today</h4>
-                            <h4 class="subheading">The Future of Web Creation</h4>
-                        </div>
-                        <div class="timeline-body"><p class="text-muted">Now powering over 500,000 websites with 99.99% global uptime. Meriwebs continues to innovate with real-time collaborative editing, custom component libraries, and instant API exports.</p></div>
-                    </div>
-                </li>
-                <li class="timeline-inverted">
-                    <div class="timeline-image">
-                        <h4>Join<br />Our<br />Story!</h4>
-                    </div>
-                </li>
-            </ul>
-        </div>
-    </section>
 
-    <!-- Contact & Start Building Form Section -->
-    <section id="contact">
-        <div class="container">
-            <div class="text-center mb-5">
-                <span class="badge-pill-glow mb-2"><i class="fas fa-paper-plane"></i> GET STARTED TODAY</span>
-                <h2 class="section-heading">Ready to Launch Your Next Website?</h2>
-                <p class="section-subheading text-muted-custom">
-                    Send us a message for enterprise agency onboarding, or request instant beta access to Meriwebs Pro.
-                </p>
-            </div>
             <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <form id="contactForm" class="p-4 p-md-5 rounded-4" style="background: rgba(13, 19, 34, 0.8); border: 1px solid var(--mw-border-glass); box-shadow: var(--mw-shadow-glow);">
-                        <div class="row g-4 mb-4">
-                            <div class="col-md-6">
-                                <label for="name" class="form-label small text-uppercase text-muted fw-bold">Your Name *</label>
-                                <input class="form-control" id="name" type="text" placeholder="e.g. Alex Rivera" required />
+                <div class="col-lg-10">
+                    <div class="terminal-box">
+                        <div class="terminal-bar">
+                            <div class="terminal-dots">
+                                <span class="dot-btn dot-red"></span>
+                                <span class="dot-btn dot-yellow"></span>
+                                <span class="dot-btn dot-green"></span>
                             </div>
-                            <div class="col-md-6">
-                                <label for="email" class="form-label small text-uppercase text-muted fw-bold">Email Address *</label>
-                                <input class="form-control" id="email" type="email" placeholder="e.g. alex@company.com" required />
-                            </div>
-                            <div class="col-md-6">
-                                <label for="phone" class="form-label small text-uppercase text-muted fw-bold">Phone / Telegram (Optional)</label>
-                                <input class="form-control" id="phone" type="tel" placeholder="e.g. +1 555 123 4567" />
-                            </div>
-                            <div class="col-md-6">
-                                <label for="intent" class="form-label small text-uppercase text-muted fw-bold">What are you building? *</label>
-                                <select class="form-control" id="intent" style="background-color: #0F172A;" required>
-                                    <option value="SaaS Startup Website">SaaS Startup Website</option>
-                                    <option value="Agency Studio / Client Portfolio">Agency Studio / Client Portfolio</option>
-                                    <option value="E-Commerce Store">E-Commerce Store</option>
-                                    <option value="Personal Blog / Portfolio">Personal Blog / Portfolio</option>
-                                    <option value="Other / Custom Enterprise">Other / Custom Enterprise</option>
-                                </select>
-                            </div>
-                            <div class="col-12">
-                                <label for="message" class="form-label small text-uppercase text-muted fw-bold">Your Message / Project Details *</label>
-                                <textarea class="form-control" id="message" rows="4" placeholder="Tell us about your website goals, design preferences, or team needs..." required></textarea>
-                            </div>
+                            <span class="terminal-title">bash - contact@portfolio.dev</span>
+                            <span><i class="fas fa-lock text-success fs-7"></i> ENCRYPTED</span>
                         </div>
 
-                        <div class="text-center">
-                            <button class="btn btn-mw-primary w-100 py-3" id="submitButton" type="submit">
-                                <i class="fas fa-rocket me-2"></i> Submit Request & Activate Free Trial
-                            </button>
-                            <p class="small text-muted mt-3 mb-0"><i class="fas fa-lock me-1"></i> No credit card required. Instant activation.</p>
+                        <div class="terminal-body">
+                            <div class="text-success mb-3 font-code">$ ssh connect@creative-technologist.dev</div>
+                            <p class="text-muted fs-7 mb-4">Send a direct transmission via the cyber terminal below:</p>
+
+                            <form id="contact-form">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <input type="text" class="form-cyber-input" placeholder="Your Name or Alias" required />
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <input type="email" class="form-cyber-input" placeholder="Your Email Address" required />
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <input type="text" class="form-cyber-input" placeholder="Subject / Project Type" required />
+                                </div>
+                                <div class="mb-4">
+                                    <textarea class="form-cyber-input" rows="4" placeholder="Transmission payload / project description..." required></textarea>
+                                </div>
+                                <button type="submit" class="btn-cyber-primary w-100 justify-content-center">
+                                    <i class="fas fa-paper-plane me-2"></i> Send Transmission
+                                </button>
+                            </form>
                         </div>
-                    </form>
+                    </div>
                 </div>
-            </div>
-        </div>
-
-        <!-- Interactive Toast Notification -->
-        <div id="mwToast" class="mw-toast">
-            <div class="toast-icon">
-                <i class="fas fa-check"></i>
-            </div>
-            <div class="toast-body">
-                <h6>Request Received!</h6>
-                <p id="toastMessageText">Welcome to Meriwebs. Check your inbox for your beta activation link.</p>
             </div>
         </div>
     </section>
 
-    <!-- Footer-->
-    <footer class="footer">
+    <!-- Footer -->
+    <footer class="py-4 border-top border-secondary text-center text-muted font-code fs-7 relative-z">
         <div class="container">
-            <div class="row align-items-center mb-5">
-                <div class="col-lg-4 text-lg-start mb-4 mb-lg-0">
-                    <div class="footer-logo-title">
-                        <img src="assets/img/logo-icon.png" alt="Meriwebs" style="height: 28px; margin-right: 8px;" />
-                        MERIWEBS
-                    </div>
-                    <p class="mb-0">The next-generation AI and visual website builder platform. Design without limits, deploy in seconds.</p>
-                </div>
-                <div class="col-lg-2 col-6 mb-4 mb-lg-0">
-                    <h6 class="text-white fw-bold mb-3">Product</h6>
-                    <ul class="footer-links">
-                        <li><a href="#interactive-builder-section">Live Builder</a></li>
-                        <li><a href="#features">AI Engine</a></li>
-                        <li><a href="#portfolio">100+ Templates</a></li>
-                        <li><a href="#pricing">Pricing Plans</a></li>
-                    </ul>
-                </div>
-                <div class="col-lg-2 col-6 mb-4 mb-lg-0">
-                    <h6 class="text-white fw-bold mb-3">Resources</h6>
-                    <ul class="footer-links">
-                        <li><a href="#!">Documentation</a></li>
-                        <li><a href="#!">API Reference</a></li>
-                        <li><a href="#!">Agency Program</a></li>
-                        <li><a href="#!">Community</a></li>
-                    </ul>
-                </div>
-                <div class="col-lg-4">
-                    <h6 class="text-white fw-bold mb-3">Stay Updated</h6>
-                    <p class="small mb-3">Join 50,000+ creators launching websites faster with Meriwebs.</p>
-                    <div class="input-group">
-                        <input type="email" class="form-control" placeholder="Enter your email" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #fff;" />
-                        <button class="btn btn-mw-primary" type="button" style="padding: 10px 20px; font-size: 0.9rem;">Subscribe</button>
-                    </div>
-                </div>
-            </div>
-            <div class="row align-items-center pt-4" style="border-top: 1px solid rgba(255,255,255,0.06);">
-                <div class="col-lg-4 text-lg-start">Copyright &copy; Meriwebs 2026. All rights reserved.</div>
-                <div class="col-lg-4 my-3 my-lg-0 text-center">
-                    <a class="btn btn-dark btn-social mx-2" href="#!" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                    <a class="btn btn-dark btn-social mx-2" href="#!" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                    <a class="btn btn-dark btn-social mx-2" href="#!" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a class="btn btn-dark btn-social mx-2" href="#!" aria-label="Discord"><i class="fab fa-discord"></i></a>
-                </div>
-                <div class="col-lg-4 text-lg-end">
-                    <a class="link-light text-decoration-none me-3" href="#!">Privacy Policy</a>
-                    <a class="link-light text-decoration-none" href="#!">Terms of Service</a>
-                </div>
-            </div>
+            <div>© 2026 Creative Technologist Portfolio. Built with HD WebGL Canvas & Cyber Design System. Inspired by david-hckh.com.</div>
         </div>
     </footer>
 
-    <!-- Portfolio Modals -->
-    <!-- Modal 1 -->
-    <div class="portfolio-modal modal fade" id="portfolioModal1" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="close-modal" data-bs-dismiss="modal"><img src="assets/img/close-icon.svg" alt="Close modal" /></div>
-                <div class="container">
-                    <div class="row justify-content-center">
-                        <div class="col-lg-8">
-                            <div class="modal-body">
-                                <span class="badge-pill-glow mb-2">SaaS & AI</span>
-                                <h2 class="text-uppercase mb-3">SaaS Pulse</h2>
-                                <p class="item-intro text-muted-custom">AI Startup & Software Landing</p>
-                                <img class="img-fluid d-block mx-auto rounded-4 mb-4" src="assets/img/portfolio/1.jpg" alt="SaaS Pulse Template" />
-                                <p>Designed for high-growth AI startups and SaaS platforms. Includes interactive pricing toggles, animated feature highlights, customer testimonials, and instant sign-up funnels optimized for conversion.</p>
-                                <ul class="list-inline my-4">
-                                    <li><strong>Client Example:</strong> PulseAI Tech</li>
-                                    <li><strong>Included:</strong> 12 Pre-built Pages</li>
-                                    <li><strong>Specs:</strong> 100% Mobile & Retina Ready</li>
-                                </ul>
-                                <button class="btn btn-mw-primary me-2" type="button" data-bs-dismiss="modal"><i class="fas fa-magic me-1"></i> Use This Template</button>
-                                <button class="btn btn-mw-secondary" data-bs-dismiss="modal" type="button"><i class="fas fa-xmark me-1"></i> Close</button>
-                            </div>
-                        </div>
-                    </div>
+    <!-- Command Palette Overlay Modal (⌘K) -->
+    <div class="cmd-modal-overlay" id="cmd-palette">
+        <div class="cmd-modal-card">
+            <input type="text" class="cmd-search-input" id="cmd-input" placeholder="Type a command or section name... (e.g. Works, Theme, Audio)" />
+            <div class="cmd-options-list">
+                <div class="cmd-option-item" data-action="nav-hero">
+                    <span><i class="fas fa-home me-2"></i> Jump to Home / Hero</span>
+                    <span class="font-code fs-7">#hero</span>
+                </div>
+                <div class="cmd-option-item" data-action="nav-playground">
+                    <span><i class="fas fa-cubes me-2"></i> Launch Interactive Sandbox</span>
+                    <span class="font-code fs-7">#playground</span>
+                </div>
+                <div class="cmd-option-item" data-action="nav-projects">
+                    <span><i class="fas fa-layer-group me-2"></i> Browse Featured Works</span>
+                    <span class="font-code fs-7">#projects</span>
+                </div>
+                <div class="cmd-option-item" data-action="nav-skills">
+                    <span><i class="fas fa-code me-2"></i> View Skills Matrix</span>
+                    <span class="font-code fs-7">#skills</span>
+                </div>
+                <div class="cmd-option-item" data-action="nav-contact">
+                    <span><i class="fas fa-paper-plane me-2"></i> Send Message</span>
+                    <span class="font-code fs-7">#contact</span>
+                </div>
+                <div class="cmd-option-item" data-action="theme-cyan">
+                    <span><i class="fas fa-palette me-2 text-info"></i> Accent Theme: Electric Cyan</span>
+                    <span class="font-code fs-7">Cyan</span>
+                </div>
+                <div class="cmd-option-item" data-action="theme-violet">
+                    <span><i class="fas fa-palette me-2 text-primary"></i> Accent Theme: Cyber Violet</span>
+                    <span class="font-code fs-7">Violet</span>
+                </div>
+                <div class="cmd-option-item" data-action="theme-emerald">
+                    <span><i class="fas fa-palette me-2 text-success"></i> Accent Theme: Neon Emerald</span>
+                    <span class="font-code fs-7">Emerald</span>
+                </div>
+                <div class="cmd-option-item" data-action="toggle-audio">
+                    <span><i class="fas fa-volume-up me-2 text-warning"></i> Toggle Web Audio Synth</span>
+                    <span class="font-code fs-7">Audio</span>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Modal 2 -->
-    <div class="portfolio-modal modal fade" id="portfolioModal2" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="close-modal" data-bs-dismiss="modal"><img src="assets/img/close-icon.svg" alt="Close modal" /></div>
-                <div class="container">
-                    <div class="row justify-content-center">
-                        <div class="col-lg-8">
-                            <div class="modal-body">
-                                <span class="badge-pill-glow mb-2">E-Commerce</span>
-                                <h2 class="text-uppercase mb-3">LuxeStore</h2>
-                                <p class="item-intro text-muted-custom">High-End E-Commerce Storefront</p>
-                                <img class="img-fluid d-block mx-auto rounded-4 mb-4" src="assets/img/portfolio/2.jpg" alt="LuxeStore Template" />
-                                <p>A breathtaking e-commerce template featuring dynamic product filters, quick-view modals, one-click checkout integration with Stripe & PayPal, and automated inventory badges.</p>
-                                <ul class="list-inline my-4">
-                                    <li><strong>Client Example:</strong> Luxe Brands Worldwide</li>
-                                    <li><strong>Included:</strong> 18 Pre-built Pages</li>
-                                    <li><strong>Specs:</strong> Instant Edge-CDN Loading</li>
-                                </ul>
-                                <button class="btn btn-mw-primary me-2" type="button" data-bs-dismiss="modal"><i class="fas fa-magic me-1"></i> Use This Template</button>
-                                <button class="btn btn-mw-secondary" data-bs-dismiss="modal" type="button"><i class="fas fa-xmark me-1"></i> Close</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal 3 -->
-    <div class="portfolio-modal modal fade" id="portfolioModal3" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="close-modal" data-bs-dismiss="modal"><img src="assets/img/close-icon.svg" alt="Close modal" /></div>
-                <div class="container">
-                    <div class="row justify-content-center">
-                        <div class="col-lg-8">
-                            <div class="modal-body">
-                                <span class="badge-pill-glow mb-2">Agency</span>
-                                <h2 class="text-uppercase mb-3">Apex Studio</h2>
-                                <p class="item-intro text-muted-custom">Creative Agency & Studio Showcase</p>
-                                <img class="img-fluid d-block mx-auto rounded-4 mb-4" src="assets/img/portfolio/3.jpg" alt="Apex Studio Template" />
-                                <p>Make an unforgettable first impression with glassmorphism case study cards, video reels, interactive team bios, and integrated Calendly booking widgets.</p>
-                                <ul class="list-inline my-4">
-                                    <li><strong>Client Example:</strong> Apex Digital Agency</li>
-                                    <li><strong>Included:</strong> 10 Pre-built Pages</li>
-                                    <li><strong>Specs:</strong> Custom CSS Grid Control</li>
-                                </ul>
-                                <button class="btn btn-mw-primary me-2" type="button" data-bs-dismiss="modal"><i class="fas fa-magic me-1"></i> Use This Template</button>
-                                <button class="btn btn-mw-secondary" data-bs-dismiss="modal" type="button"><i class="fas fa-xmark me-1"></i> Close</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal 4 -->
-    <div class="portfolio-modal modal fade" id="portfolioModal4" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="close-modal" data-bs-dismiss="modal"><img src="assets/img/close-icon.svg" alt="Close modal" /></div>
-                <div class="container">
-                    <div class="row justify-content-center">
-                        <div class="col-lg-8">
-                            <div class="modal-body">
-                                <span class="badge-pill-glow mb-2">Portfolio & Creative</span>
-                                <h2 class="text-uppercase mb-3">DevSphere</h2>
-                                <p class="item-intro text-muted-custom">Developer & Designer Portfolio</p>
-                                <img class="img-fluid d-block mx-auto rounded-4 mb-4" src="assets/img/portfolio/4.jpg" alt="DevSphere Template" />
-                                <p>Showcase your GitHub projects, design case studies, interactive resume, and tech stack badges with sleek dark-mode aesthetics and smooth page transitions.</p>
-                                <ul class="list-inline my-4">
-                                    <li><strong>Client Example:</strong> DevSphere Creators</li>
-                                    <li><strong>Included:</strong> 8 Pre-built Pages</li>
-                                    <li><strong>Specs:</strong> SEO Optimized & Fast</li>
-                                </ul>
-                                <button class="btn btn-mw-primary me-2" type="button" data-bs-dismiss="modal"><i class="fas fa-magic me-1"></i> Use This Template</button>
-                                <button class="btn btn-mw-secondary" data-bs-dismiss="modal" type="button"><i class="fas fa-xmark me-1"></i> Close</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal 5 -->
-    <div class="portfolio-modal modal fade" id="portfolioModal5" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="close-modal" data-bs-dismiss="modal"><img src="assets/img/close-icon.svg" alt="Close modal" /></div>
-                <div class="container">
-                    <div class="row justify-content-center">
-                        <div class="col-lg-8">
-                            <div class="modal-body">
-                                <span class="badge-pill-glow mb-2">E-Commerce</span>
-                                <h2 class="text-uppercase mb-3">GourmetBite</h2>
-                                <p class="item-intro text-muted-custom">Restaurant & Online Ordering</p>
-                                <img class="img-fluid d-block mx-auto rounded-4 mb-4" src="assets/img/portfolio/5.jpg" alt="GourmetBite Template" />
-                                <p>Perfect for restaurants, coffee bars, and gourmet brands. Features interactive digital menus, table reservation popups, and instant online ordering carts.</p>
-                                <ul class="list-inline my-4">
-                                    <li><strong>Client Example:</strong> Gourmet Group</li>
-                                    <li><strong>Included:</strong> 9 Pre-built Pages</li>
-                                    <li><strong>Specs:</strong> Full Touch-Screen Friendly</li>
-                                </ul>
-                                <button class="btn btn-mw-primary me-2" type="button" data-bs-dismiss="modal"><i class="fas fa-magic me-1"></i> Use This Template</button>
-                                <button class="btn btn-mw-secondary" data-bs-dismiss="modal" type="button"><i class="fas fa-xmark me-1"></i> Close</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal 6 -->
-    <div class="portfolio-modal modal fade" id="portfolioModal6" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="close-modal" data-bs-dismiss="modal"><img src="assets/img/close-icon.svg" alt="Close modal" /></div>
-                <div class="container">
-                    <div class="row justify-content-center">
-                        <div class="col-lg-8">
-                            <div class="modal-body">
-                                <span class="badge-pill-glow mb-2">SaaS & AI</span>
-                                <h2 class="text-uppercase mb-3">Zenith Cloud</h2>
-                                <p class="item-intro text-muted-custom">Cloud Infrastructure & DevOps Landing</p>
-                                <img class="img-fluid d-block mx-auto rounded-4 mb-4" src="assets/img/portfolio/6.jpg" alt="Zenith Cloud Template" />
-                                <p>Designed for cloud infrastructure, DevOps pipelines, and API services. Includes live terminal demos, server architecture diagrams, and pricing sliders.</p>
-                                <ul class="list-inline my-4">
-                                    <li><strong>Client Example:</strong> Zenith Cloud Network</li>
-                                    <li><strong>Included:</strong> 15 Pre-built Pages</li>
-                                    <li><strong>Specs:</strong> API & Webhook Docs Included</li>
-                                </ul>
-                                <button class="btn btn-mw-primary me-2" type="button" data-bs-dismiss="modal"><i class="fas fa-magic me-1"></i> Use This Template</button>
-                                <button class="btn btn-mw-secondary" data-bs-dismiss="modal" type="button"><i class="fas fa-xmark me-1"></i> Close</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Bootstrap core JS-->
+    <!-- Bootstrap 5 Bundle JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Core theme JS-->
-    <script src="js/scripts.js"></script>
-    <!-- Meriwebs Interactive ES6 JS -->
+    <!-- Interactive Engine Script -->
     <script src="js/meriwebs-interactive.js"></script>
 </body>
 </html>

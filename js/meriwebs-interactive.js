@@ -1,284 +1,573 @@
 /* ==========================================================================
-   MERIWEBS — Interactive JavaScript (Vanilla ES6)
-   Powers: Mini Live Builder Widget, Template Filters, Pricing Toggle, Stats, Toast
+   DAVID HECKHOFF INSPIRED PORTFOLIO INTERACTIVE ENGINE
+   Canvas WebGL Particles | 3D Card Tilt | Command Palette | Audio Synth
    ========================================================================== */
 
-document.addEventListener('DOMContentLoaded', () => {
-    initInteractiveBuilder();
-    initTemplateFilters();
-    initPricingToggle();
-    initStatsCounters();
-    initContactForm();
-});
+(function () {
+  'use strict';
 
-/* --------------------------------------------------------------------------
-   1. LIVE MINI BUILDER WIDGET
-   -------------------------------------------------------------------------- */
-function initInteractiveBuilder() {
-    const previewFrame = document.getElementById('builderPreviewFrame');
-    const previewInner = document.getElementById('previewInner');
-    const previewPill = document.getElementById('previewPill');
-    const previewHeading = document.getElementById('previewHeading');
-    const previewText = document.getElementById('previewText');
-    const previewBtn = document.getElementById('previewBtn');
-    const aiPromptInput = document.getElementById('aiPromptInput');
-    const btnRunAiDemo = document.getElementById('btnRunAiDemo');
+  // --- 1. State Management ---
+  const state = {
+    audioEnabled: false,
+    audioCtx: null,
+    particleSpeed: 1,
+    particleDensity: 80,
+    activeFilter: 'all',
+    currentTheme: 'cyan',
+    mouseX: 0,
+    mouseY: 0,
+    targetMouseX: 0,
+    targetMouseY: 0
+  };
 
-    if (!previewFrame || !previewInner) return;
+  // --- 2. Audio Synthesizer (Web Audio API) ---
+  function playSynthSound(freq = 440, type = 'sine', duration = 0.08) {
+    if (!state.audioEnabled) return;
+    try {
+      if (!state.audioCtx) {
+        state.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (state.audioCtx.state === 'suspended') {
+        state.audioCtx.resume();
+      }
+      const osc = state.audioCtx.createOscillator();
+      const gain = state.audioCtx.createGain();
 
-    // Viewport switching (Desktop, Tablet, Mobile)
-    const viewportBtns = document.querySelectorAll('.btn-viewport');
-    viewportBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            viewportBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            const vp = btn.getAttribute('data-viewport');
-            previewFrame.className = `builder-preview-frame viewport-${vp}`;
-        });
-    });
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, state.audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.05, state.audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, state.audioCtx.currentTime + duration);
 
-    // Theme preset switching (Cyber, Glass, Neon, Minimal)
-    const presetBtns = document.querySelectorAll('.btn-preset');
-    const presetConfig = {
-        cyber: {
-            pill: 'MERIWEBS TEMPLATE ALPHA',
-            heading: 'Design Without Boundaries',
-            text: 'Launch beautiful websites with clean HTML5 code, supercharged SEO, and instant global CDN delivery.',
-            btnText: 'Explore Interactive Demo'
-        },
-        glass: {
-            pill: 'GLASSMORPHISM 2.0',
-            heading: 'Modern Frost Aesthetic',
-            text: 'Elevate your SaaS or agency brand with dynamic blur backdrops, glowing borders, and curated dark palettes.',
-            btnText: 'View Glass Showcase'
-        },
-        neon: {
-            pill: 'CYBERPUNK NEON GLOW',
-            heading: 'Electric Visual Impact',
-            text: 'Stand out from generic templates with high-contrast neon gradients, micro-animations, and bold typography.',
-            btnText: 'Launch Electric Theme'
-        },
-        minimal: {
-            pill: 'MINIMALIST MONOCHROME',
-            heading: 'Pure Content & Clarity',
-            text: 'Focus on what matters most with ultra-clean spacing, crisp Swiss typography, and zero visual clutter.',
-            btnText: 'Preview Minimal Layout'
-        }
-    };
+      osc.connect(gain);
+      gain.connect(state.audioCtx.destination);
 
-    presetBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            presetBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            const preset = btn.getAttribute('data-preset');
-
-            // Apply preset classes and text
-            previewInner.className = `preview-inner preset-${preset}`;
-            if (presetConfig[preset]) {
-                previewPill.textContent = presetConfig[preset].pill;
-                previewHeading.textContent = presetConfig[preset].heading;
-                previewText.textContent = presetConfig[preset].text;
-                previewBtn.textContent = presetConfig[preset].btnText;
-            }
-        });
-    });
-
-    // AI Typewriter Demo
-    if (btnRunAiDemo && aiPromptInput) {
-        const prompts = [
-            "Generate an AI-powered SaaS hero section for a developer tool...",
-            "Create a luxury e-commerce product landing page with dark mode...",
-            "Design a creative agency portfolio with glassmorphism cards..."
-        ];
-        const outputs = [
-            {
-                pill: "AI GENERATED: SAAS PULSE",
-                heading: "Deploy Full-Stack Apps in 3 Seconds",
-                text: "Automate CI/CD pipelines, edge caching, and serverless databases with our AI-orchestrated cloud engine.",
-                btn: "Start Free Developer Trial"
-            },
-            {
-                pill: "AI GENERATED: LUXESTORE",
-                heading: "Handcrafted Elegance for Modern Living",
-                text: "Discover our limited-edition titanium timepieces, engineered for precision and styled for distinction.",
-                btn: "Shop Exclusive Collection"
-            },
-            {
-                pill: "AI GENERATED: APEX STUDIO",
-                heading: "We Craft Iconic Digital Experiences",
-                text: "An award-winning brand studio transforming bold ideas into memorable interactive websites.",
-                btn: "Request Agency Proposal"
-            }
-        ];
-
-        let idx = 0;
-        btnRunAiDemo.addEventListener('click', () => {
-            idx = (idx + 1) % outputs.length;
-            const output = outputs[idx];
-            aiPromptInput.value = prompts[idx];
-
-            // Subtle bounce animation on canvas
-            previewFrame.style.transform = 'scale(0.96)';
-            previewFrame.style.opacity = '0.5';
-
-            setTimeout(() => {
-                previewPill.textContent = output.pill;
-                previewHeading.textContent = output.heading;
-                previewText.textContent = output.text;
-                previewBtn.textContent = output.btn;
-                previewFrame.style.transform = 'scale(1)';
-                previewFrame.style.opacity = '1';
-            }, 250);
-        });
+      osc.start();
+      osc.stop(state.audioCtx.currentTime + duration);
+    } catch (e) {
+      console.warn('Audio feedback error:', e);
     }
-}
+  }
 
-/* --------------------------------------------------------------------------
-   2. TEMPLATE CATEGORY FILTERING
-   -------------------------------------------------------------------------- */
-function initTemplateFilters() {
-    const filterBtns = document.querySelectorAll('.btn-template-filter');
-    const cards = document.querySelectorAll('.template-card-item');
+  // --- 3. Butterfly Cursor ---
+  function initButterflyCursor() {
+    const butterfly = document.getElementById('butterfly-cursor');
+    const trailContainer = document.getElementById('cursor-trail-container');
 
-    if (!filterBtns.length || !cards.length) return;
+    if (!butterfly) return;
 
-    filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            filterBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
+    let posX = window.innerWidth / 2;
+    let posY = window.innerHeight / 2;
+    let smoothX = posX;
+    let smoothY = posY;
+    let lastX = posX;
+    let lastY = posY;
+    let trailCount = 0;
 
-            const filter = btn.getAttribute('data-filter');
+    // Trail colors: alternating blue and purple
+    const trailColors = [
+      'rgba(26, 58, 255, 0.7)',
+      'rgba(123, 47, 255, 0.7)',
+      'rgba(70, 100, 255, 0.6)',
+      'rgba(155, 79, 255, 0.6)',
+      'rgba(26, 58, 255, 0.5)',
+    ];
 
-            cards.forEach(card => {
-                const category = card.getAttribute('data-category');
-                if (filter === 'all' || category === filter) {
-                    card.style.display = 'block';
-                    setTimeout(() => {
-                        card.style.opacity = '1';
-                        card.style.transform = 'scale(1)';
-                    }, 50);
-                } else {
-                    card.style.opacity = '0';
-                    card.style.transform = 'scale(0.95)';
-                    setTimeout(() => {
-                        card.style.display = 'none';
-                    }, 250);
-                }
-            });
-        });
-    });
-}
+    window.addEventListener('mousemove', (e) => {
+      posX = e.clientX;
+      posY = e.clientY;
+      state.mouseX = posX;
+      state.mouseY = posY;
 
-/* --------------------------------------------------------------------------
-   3. MONTHLY / ANNUAL PRICING TOGGLE
-   -------------------------------------------------------------------------- */
-function initPricingToggle() {
-    const toggle = document.getElementById('billingToggle');
-    const labelMonthly = document.getElementById('labelMonthly');
-    const labelAnnual = document.getElementById('labelAnnual');
-    const priceElements = document.querySelectorAll('.pricing-price');
+      // Spawn trail particles when moving
+      const dx = posX - lastX;
+      const dy = posY - lastY;
+      const dist = Math.sqrt(dx * dx + dy * dy);
 
-    if (!toggle) return;
+      if (dist > 8 && trailContainer) {
+        trailCount++;
+        const dot = document.createElement('div');
+        const size = Math.random() * 8 + 4;
+        const color = trailColors[trailCount % trailColors.length];
+        dot.className = 'cursor-trail-dot';
+        dot.style.cssText = `
+          left: ${posX}px;
+          top: ${posY}px;
+          width: ${size}px;
+          height: ${size}px;
+          background: ${color};
+          box-shadow: 0 0 ${size * 2}px ${color};
+        `;
+        trailContainer.appendChild(dot);
+        lastX = posX;
+        lastY = posY;
 
-    toggle.addEventListener('change', () => {
-        const isAnnual = toggle.checked;
-
-        if (isAnnual) {
-            labelAnnual.classList.add('active');
-            labelMonthly.classList.remove('active');
-        } else {
-            labelMonthly.classList.add('active');
-            labelAnnual.classList.remove('active');
-        }
-
-        priceElements.forEach(priceEl => {
-            const monthlyVal = priceEl.getAttribute('data-monthly');
-            const annualVal = priceEl.getAttribute('data-annual');
-            const val = isAnnual ? annualVal : monthlyVal;
-
-            priceEl.style.transform = 'scale(1.15)';
-            priceEl.style.color = '#38BDF8';
-            setTimeout(() => {
-                priceEl.textContent = `$${val}`;
-                priceEl.style.transform = 'scale(1)';
-                priceEl.style.color = '#fff';
-            }, 150);
-        });
+        // Auto-remove after animation
+        setTimeout(() => dot.remove(), 700);
+      }
     });
 
-    labelMonthly?.addEventListener('click', () => {
-        toggle.checked = false;
-        toggle.dispatchEvent(new Event('change'));
-    });
+    // Smooth follow animation
+    function animateCursor() {
+      smoothX += (posX - smoothX) * 0.12;
+      smoothY += (posY - smoothY) * 0.12;
 
-    labelAnnual?.addEventListener('click', () => {
-        toggle.checked = true;
-        toggle.dispatchEvent(new Event('change'));
-    });
-}
+      butterfly.style.left = `${smoothX}px`;
+      butterfly.style.top  = `${smoothY}px`;
 
-/* --------------------------------------------------------------------------
-   4. ANIMATED STATS COUNTERS
-   -------------------------------------------------------------------------- */
-function initStatsCounters() {
-    const statNumbers = document.querySelectorAll('.stat-number');
-    if (!statNumbers.length) return;
-
-    let animated = false;
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting && !animated) {
-                animated = true;
-                statNumbers.forEach(el => {
-                    const target = parseInt(el.getAttribute('data-target'), 10);
-                    let current = 0;
-                    const increment = Math.ceil(target / 40);
-                    const timer = setInterval(() => {
-                        current += increment;
-                        if (current >= target) {
-                            current = target;
-                            clearInterval(timer);
-                        }
-                        el.textContent = current.toLocaleString();
-                    }, 30);
-                });
-            }
-        });
-    }, { threshold: 0.5 });
-
-    const statsSection = document.getElementById('stats');
-    if (statsSection) {
-        observer.observe(statsSection);
+      requestAnimationFrame(animateCursor);
     }
-}
+    animateCursor();
 
-/* --------------------------------------------------------------------------
-   5. CONTACT FORM TOAST NOTIFICATION
-   -------------------------------------------------------------------------- */
-function initContactForm() {
-    const form = document.getElementById('contactForm');
-    const toast = document.getElementById('mwToast');
-    const toastMessageText = document.getElementById('toastMessageText');
+    // Hover effect: speed up wing flap
+    const svg = butterfly.querySelector('.butterfly-svg');
+    document.querySelectorAll('a, button, .project-card-3d, .skill-card, .filter-btn').forEach((el) => {
+      el.addEventListener('mouseenter', () => {
+        if (svg) svg.style.animationDuration = '0.2s';
+        butterfly.style.filter = 'drop-shadow(0 0 12px rgba(123,47,255,0.9)) drop-shadow(0 0 6px rgba(26,58,255,0.8))';
+        playSynthSound(600, 'triangle', 0.05);
+      });
+      el.addEventListener('mouseleave', () => {
+        if (svg) svg.style.animationDuration = '0.5s';
+        butterfly.style.filter = 'drop-shadow(0 0 6px rgba(123,47,255,0.5)) drop-shadow(0 0 3px rgba(26,58,255,0.4))';
+      });
+    });
+  }
 
-    if (!form || !toast) return;
+
+
+  // --- 4. Hero Background Canvas Particle Matrix ---
+  function initHeroCanvas() {
+    const canvas = document.getElementById('hero-canvas');
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let particles = [];
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      createParticles();
+    }
+
+    class Particle {
+      constructor() {
+        this.reset();
+      }
+
+      reset() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.vx = (Math.random() - 0.5) * 0.8;
+        this.vy = (Math.random() - 0.5) * 0.8;
+        this.radius = Math.random() * 2 + 1;
+        this.alpha = Math.random() * 0.5 + 0.2;
+      }
+
+      update() {
+        this.x += this.vx * state.particleSpeed;
+        this.y += this.vy * state.particleSpeed;
+
+        if (this.x < 0 || this.x > width) this.vx *= -1;
+        if (this.y < 0 || this.y > height) this.vy *= -1;
+
+        // Mouse Repulsion
+        const dx = state.mouseX - this.x;
+        const dy = state.mouseY - this.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist < 120) {
+          const force = (120 - dist) / 120;
+          this.x -= (dx / dist) * force * 3;
+          this.y -= (dy / dist) * force * 3;
+        }
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim() || '0, 240, 255'}, ${this.alpha})`;
+        ctx.fill();
+      }
+    }
+
+    function createParticles() {
+      particles = [];
+      const count = Math.floor((width * height) / 15000);
+      for (let i = 0; i < count; i++) {
+        particles.push(new Particle());
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+
+      // Connect lines
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < 110) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            const opacity = 1 - dist / 110;
+            ctx.strokeStyle = `rgba(${getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim() || '0, 240, 255'}, ${opacity * 0.15})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    animate();
+  }
+
+  // --- 5. Interactive Playground Canvas ---
+  function initPlaygroundCanvas() {
+    const canvas = document.getElementById('playground-canvas');
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = canvas.parentElement.clientWidth;
+    let height = canvas.height = canvas.parentElement.clientHeight;
+
+    let time = 0;
+    let waveSpeed = 0.02;
+    let waveFreq = 0.01;
+
+    const speedSlider = document.getElementById('slider-speed');
+    const waveSlider = document.getElementById('slider-wave');
+
+    if (speedSlider) {
+      speedSlider.addEventListener('input', (e) => {
+        waveSpeed = parseFloat(e.target.value);
+      });
+    }
+    if (waveSlider) {
+      waveSlider.addEventListener('input', (e) => {
+        waveFreq = parseFloat(e.target.value);
+      });
+    }
+
+    function draw() {
+      ctx.fillStyle = '#05070a';
+      ctx.fillRect(0, 0, width, height);
+
+      time += waveSpeed;
+
+      const accentRGB = getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim() || '0, 240, 255';
+
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = `rgba(${accentRGB}, 0.7)`;
+
+      const cols = 24;
+      const rows = 14;
+      const spacingX = width / cols;
+      const spacingY = height / rows;
+
+      for (let i = 0; i <= cols; i++) {
+        for (let j = 0; j <= rows; j++) {
+          const x = i * spacingX;
+          const y = j * spacingY;
+
+          const distMouse = Math.hypot(x - state.mouseX, y - state.mouseY);
+          const mouseEffect = Math.sin(distMouse * 0.02 - time * 2) * 15;
+
+          const offsetZ = Math.sin(i * waveFreq * 10 + time) * Math.cos(j * waveFreq * 10 + time) * 20 + mouseEffect;
+
+          ctx.beginPath();
+          ctx.arc(x, y + offsetZ, 2.5, 0, Math.PI * 2);
+          ctx.fillStyle = distMouse < 150 ? `rgba(${accentRGB}, 0.9)` : `rgba(255, 255, 255, 0.2)`;
+          ctx.fill();
+        }
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener('resize', () => {
+      if (canvas.parentElement) {
+        width = canvas.width = canvas.parentElement.clientWidth;
+        height = canvas.height = canvas.parentElement.clientHeight;
+      }
+    });
+
+    draw();
+  }
+
+  // --- 6. 3D Card Tilt Effect ---
+  function init3DTiltCards() {
+    const cards = document.querySelectorAll('.project-card-3d');
+
+    cards.forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = ((y - centerY) / centerY) * -10;
+        const rotateY = ((x - centerX) / centerX) * 10;
+
+        card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      });
+    });
+  }
+
+  // --- 7. Typewriter Effect ---
+  function initTypewriter() {
+    const textEl = document.getElementById('typing-text');
+    if (!textEl) return;
+
+    const roles = [
+      'Full-Stack Developer',
+      '3D WebGL Technologist',
+      'AI Platform Architect',
+      'UI/UX Craftsman'
+    ];
+
+    let roleIdx = 0;
+    let charIdx = 0;
+    let isDeleting = false;
+
+    function type() {
+      const currentRole = roles[roleIdx];
+
+      if (isDeleting) {
+        textEl.textContent = currentRole.substring(0, charIdx - 1);
+        charIdx--;
+      } else {
+        textEl.textContent = currentRole.substring(0, charIdx + 1);
+        charIdx++;
+      }
+
+      let speed = isDeleting ? 40 : 80;
+
+      if (!isDeleting && charIdx === currentRole.length) {
+        speed = 2000; // Pause at end
+        isDeleting = true;
+      } else if (isDeleting && charIdx === 0) {
+        isDeleting = false;
+        roleIdx = (roleIdx + 1) % roles.length;
+        speed = 500;
+      }
+
+      setTimeout(type, speed);
+    }
+
+    type();
+  }
+
+  // --- 8. Category Filtering ---
+  function initFilterTabs() {
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card-perspective');
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const cat = btn.getAttribute('data-filter');
+        playSynthSound(500, 'sine', 0.05);
+
+        projectCards.forEach((card) => {
+          const cardCat = card.getAttribute('data-category');
+          if (cat === 'all' || cardCat === cat) {
+            card.style.display = 'block';
+            card.style.animation = 'fadeIn 0.4s ease forwards';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  }
+
+  // --- 9. Command Palette Modal (⌘K) ---
+  function initCommandPalette() {
+    const overlay = document.getElementById('cmd-palette');
+    const input = document.getElementById('cmd-input');
+    const triggers = document.querySelectorAll('.trigger-cmd');
+
+    if (!overlay) return;
+
+    function openCmd() {
+      overlay.classList.add('active');
+      if (input) {
+        input.value = '';
+        input.focus();
+      }
+      playSynthSound(800, 'triangle', 0.08);
+    }
+
+    function closeCmd() {
+      overlay.classList.remove('active');
+    }
+
+    triggers.forEach((btn) => btn.addEventListener('click', openCmd));
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (overlay.classList.contains('active')) closeCmd();
+        else openCmd();
+      }
+      if (e.key === 'Escape') closeCmd();
+    });
+
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) closeCmd();
+    });
+
+    // Option clicks inside command palette
+    const cmdItems = document.querySelectorAll('.cmd-option-item');
+    cmdItems.forEach((item) => {
+      item.addEventListener('click', () => {
+        const action = item.getAttribute('data-action');
+        closeCmd();
+        executeCmdAction(action);
+      });
+    });
+  }
+
+  function executeCmdAction(action) {
+    if (!action) return;
+
+    if (action.startsWith('theme-')) {
+      const themeName = action.replace('theme-', '');
+      document.documentElement.setAttribute('data-theme', themeName);
+      showToast(`Switched accent theme to ${themeName.toUpperCase()}`);
+      playSynthSound(700, 'sine', 0.1);
+    } else if (action === 'toggle-audio') {
+      state.audioEnabled = !state.audioEnabled;
+      const audioIcon = document.getElementById('audio-icon');
+      if (audioIcon) {
+        audioIcon.className = state.audioEnabled ? 'fas fa-volume-up' : 'fas fa-volume-mute';
+      }
+      showToast(state.audioEnabled ? 'Sound FX Enabled 🔊' : 'Sound FX Muted 🔇');
+    } else if (action.startsWith('nav-')) {
+      const secId = action.replace('nav-', '');
+      const target = document.getElementById(secId);
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  // --- 10. Live Timezone Clock & HUD Stats ---
+  function initClock() {
+    const clockEl = document.getElementById('hud-time');
+    if (!clockEl) return;
+
+    function update() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('en-US', {
+        timeZone: 'Asia/Kolkata',
+        hour12: false,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+      clockEl.textContent = `${timeStr} IST`;
+    }
+
+    setInterval(update, 1000);
+    update();
+  }
+
+  // --- 11. Toast Notification ---
+  function showToast(message) {
+    let toast = document.getElementById('cyber-toast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'cyber-toast';
+      toast.className = 'cyber-toast';
+      document.body.appendChild(toast);
+    }
+    toast.innerHTML = `<i class="fas fa-bolt text-warning"></i> <span>${message}</span>`;
+    toast.classList.add('show');
+
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 3000);
+  }
+
+  // --- 12. Audio Toggle Button ---
+  function initAudioToggle() {
+    const toggleBtn = document.getElementById('audio-toggle-btn');
+    if (!toggleBtn) return;
+
+    toggleBtn.addEventListener('click', () => {
+      state.audioEnabled = !state.audioEnabled;
+      const icon = toggleBtn.querySelector('i');
+      if (icon) {
+        icon.className = state.audioEnabled ? 'fas fa-volume-up' : 'fas fa-volume-mute';
+      }
+      showToast(state.audioEnabled ? 'Sound FX Active' : 'Sound FX Muted');
+      if (state.audioEnabled) playSynthSound(880, 'sine', 0.1);
+    });
+  }
+
+  // --- 13. Mobile Drawer Navigation ---
+  function initMobileNav() {
+    const toggle = document.getElementById('mobile-nav-toggle');
+    const drawer = document.getElementById('mobile-drawer');
+
+    if (!toggle || !drawer) return;
+
+    toggle.addEventListener('click', () => {
+      drawer.classList.toggle('active');
+    });
+
+    drawer.querySelectorAll('.nav-link-item').forEach((link) => {
+      link.addEventListener('click', () => {
+        drawer.classList.remove('active');
+      });
+    });
+  }
+
+  // --- 14. Contact Form Simulation ---
+  function initContactForm() {
+    const form = document.getElementById('contact-form');
+    if (!form) return;
 
     form.addEventListener('submit', (e) => {
-        e.preventDefault();
-
-        const nameInput = document.getElementById('name');
-        const emailInput = document.getElementById('email');
-        const nameVal = nameInput ? nameInput.value.trim() : 'Creator';
-
-        if (toastMessageText) {
-            toastMessageText.textContent = `Thanks ${nameVal}! Your Meriwebs Pro trial has been activated. Check ${emailInput?.value} for confirmation.`;
-        }
-
-        // Show Toast
-        toast.classList.add('show');
-        form.reset();
-
-        setTimeout(() => {
-            toast.classList.remove('show');
-        }, 6000);
+      e.preventDefault();
+      showToast('⚡ Message sent successfully! I will respond shortly.');
+      form.reset();
+      playSynthSound(900, 'sine', 0.15);
     });
-}
+  }
+
+  // --- Initialize All Components ---
+  document.addEventListener('DOMContentLoaded', () => {
+    initButterflyCursor();
+    initHeroCanvas();
+    initPlaygroundCanvas();
+    init3DTiltCards();
+    initTypewriter();
+    initFilterTabs();
+    initCommandPalette();
+    initClock();
+    initAudioToggle();
+    initMobileNav();
+    initContactForm();
+  });
+})();
