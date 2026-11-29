@@ -216,77 +216,34 @@
             animation: mouseWheel 1.8s ease-in-out infinite;
         }
 
-        /* 3D / Layered Card Stack Animations (#expertise-3d) */
-        .stack-deck-stage {
-            perspective: 1200px;
+        /* Sticky Process Card Stack Animations (#expertise-3d) */
+        .process-stack-card {
+            box-shadow: 0 8px 30px rgba(44, 18, 13, 0.05);
+            transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 450ms cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 350ms ease;
         }
 
-        .stack-back-plate {
-            transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease, background-color 220ms ease;
-            transform-origin: center bottom;
-            will-change: transform;
+        .process-stack-card:hover,
+        .process-stack-card[data-active="true"] {
+            border-color: rgba(99, 6, 37, 0.42);
+            box-shadow: 0 20px 44px rgba(99, 6, 37, 0.12);
         }
 
-        .stack-deck-stage:hover .stack-back-plate--1 {
-            transform: translateY(3px) scale(0.978);
+        .process-stack-card[data-active="true"] .stack-step-badge {
+            background-color: #630625;
+            border-color: #630625;
+            color: #FEFDFB;
+            box-shadow: 0 10px 22px rgba(99, 6, 37, 0.25);
+            transform: translateY(-2px);
         }
 
-        .stack-deck-stage:hover .stack-back-plate--2 {
-            transform: translateY(6px) scale(0.955);
+        .process-stack-card[data-active="true"] .stack-step-ghost {
+            color: rgba(99, 6, 37, 0.42);
         }
 
-        .stack-deck-stage:hover .stack-back-plate--3 {
-            transform: translateY(9px) scale(0.932);
-        }
-
-        .stack-deck-stage.is-shuffling .stack-back-plate--1 {
-            transform: translateY(-6px) scale(0.99);
-        }
-
-        .stack-deck-stage.is-shuffling .stack-back-plate--2 {
-            transform: translateY(-3px) scale(0.968);
-        }
-
-        .stack-deck-stage.is-shuffling .stack-back-plate--3 {
-            transform: translateY(0px) scale(0.945);
-        }
-
-        @keyframes stackCardPromote {
-            0% {
-                opacity: 0.65;
-                transform: translateY(18px) scale(0.962) rotateX(-4deg);
-            }
-
-            60% {
-                opacity: 1;
-                transform: translateY(-3px) scale(1.006) rotateX(0.5deg);
-            }
-
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1) rotateX(0deg);
-            }
-        }
-
-        @keyframes stackChipIn {
-            0% {
-                opacity: 0;
-                transform: translateY(8px) scale(0.94);
-            }
-
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-
-        .stack-card-promote {
-            animation: stackCardPromote 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
-        }
-
-        .stack-chip-animate {
-            animation: stackChipIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
-            animation-delay: calc(var(--chip-i, 0) * 45ms);
+        .process-stack-card[data-active="true"] .stack-step-title {
+            color: #630625;
         }
 
         .stack-tier-btn {
@@ -297,6 +254,43 @@
             transform: translateX(4px);
         }
 
+        /* Horizontal Scroll-Stack Animation (#skills) */
+        .skill-stack-card {
+            box-shadow: 0 8px 30px rgba(44, 18, 13, 0.06);
+            transform-origin: left center;
+            will-change: transform;
+            transition: box-shadow 380ms cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 300ms ease;
+        }
+
+        .skill-stack-card:hover,
+        .skill-stack-card[data-active="true"] {
+            border-color: rgba(99, 6, 37, 0.45);
+            box-shadow: 0 20px 44px rgba(99, 6, 37, 0.14);
+        }
+
+        .skill-stack-card[data-active="true"] .skill-stack-badge {
+            background-color: #630625;
+            border-color: #630625;
+            color: #FEFDFB;
+            box-shadow: 0 10px 22px rgba(99, 6, 37, 0.24);
+            transform: translateY(-2px);
+        }
+
+        .skill-stack-card[data-active="true"] .skill-stack-ghost {
+            color: rgba(99, 6, 37, 0.42);
+        }
+
+        .skill-stack-card[data-active="true"] .skill-stack-title {
+            color: #630625;
+        }
+
+        .skills-nav-pill[data-active="true"] {
+            background-color: #630625;
+            border-color: #630625;
+            color: #FEFDFB;
+        }
+
         @media (prefers-reduced-motion: reduce) {
 
             .hero-portrait-float,
@@ -305,13 +299,12 @@
             .hero-reveal-2,
             .hero-reveal-3,
             .hero-reveal-4,
-            .hero-mouse-wheel,
-            .stack-card-promote,
-            .stack-chip-animate {
+            .hero-mouse-wheel {
                 animation: none;
             }
 
-            .stack-back-plate,
+            .process-stack-card,
+            .skill-stack-card,
             .stack-tier-btn {
                 transition: none;
             }
@@ -506,361 +499,661 @@
                 </div>
             </section>
 
-            <!-- Interactive 3D Skills & CRM/ERP Expertise Showcase -->
-            <section id="expertise-3d" class="bg-light-surface-container border-b border-light-outline-variant">
-                <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-section flex flex-col gap-gutter-xl">
-                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
-                        <div class="flex flex-col gap-gutter-xs">
-                            <span class="font-label text-label-md text-light-primary uppercase"
-                                data-design-text-token="label-md">Interactive 3D Architecture</span>
-                            <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance"
-                                data-design-text-token="display-md">CRM, ERP &amp; 3D Stack Explorer</h2>
-                        </div>
-                        <p class="font-body text-body-md text-light-on-surface-variant max-w-md text-pretty"
-                            data-design-text-token="body-md">
-                            Select a core engineering pillar to rotate the live 3D system model and inspect the CRM,
-                            ERP, and full-stack modules behind it.
-                        </p>
-                    </div>
+            <!-- Interactive 3D Architecture & Sticky Process Stack Showcase -->
+            <section id="expertise-3d"
+                class="bg-light-surface-container border-b border-light-outline-variant relative overflow-x-clip">
+                <div
+                    class="absolute top-1/2 left-0 w-full h-72 bg-gradient-to-r from-transparent via-light-primary/5 to-transparent blur-3xl -translate-y-1/2 pointer-events-none">
+                </div>
 
-                    <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch gap-gutter-lg">
-                        <!-- Left Interactive 3D Three.js Stack Stage -->
-                        <div id="expertise-3d-stage"
-                            class="lg:col-span-5 relative flex flex-col justify-between min-h-96 rounded-xl bg-dark-surface text-dark-on-surface border border-dark-outline-variant p-gutter-lg overflow-hidden">
-                            <canvas id="expertise-3d-canvas" aria-hidden="true"
-                                class="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing"></canvas>
+                <div class="relative z-10 max-w-7xl mx-auto px-gutter-md md:px-page-margin py-section">
+                    <div class="flex flex-col lg:flex-row items-start gap-10 lg:gap-14">
 
-                            <div
-                                class="relative z-10 flex items-center justify-between gap-gutter-sm pointer-events-none">
-                                <span id="expertise-3d-badge"
-                                    class="px-3 py-1 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-md"
-                                    data-design-text-token="label-md">ERP Core</span>
-                                <span id="expertise-3d-layer-idx"
-                                    class="font-label text-label-md text-dark-on-surface-variant tabular-nums"
-                                    data-design-text-token="label-md">01 / 04 · Drag</span>
+                        <!-- Left Sticky Column: Heading + Live 3D Three.js Architecture Stage -->
+                        <div class="lg:sticky lg:top-28 w-full lg:w-[44%] flex flex-col gap-gutter-lg">
+                            <div class="flex flex-col gap-gutter-sm">
+                                <div class="flex items-center gap-2">
+                                    <span class="block w-3.5 h-1.5 rounded-[2px] bg-light-primary"></span>
+                                    <span class="font-label text-label-md text-light-primary uppercase tracking-wider"
+                                        data-design-text-token="label-md">Interactive 3D Architecture</span>
+                                </div>
+                                <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance"
+                                    data-design-text-token="display-md">CRM, ERP &amp; 3D Stack Explorer</h2>
+                                <p class="font-body text-body-md text-light-on-surface-variant text-pretty"
+                                    data-design-text-token="body-md">
+                                    Scroll through each core engineering pillar to stack the architecture cards and rotate
+                                    the live 3D system model.
+                                </p>
                             </div>
 
-                            <!-- Interactive 4-Layer Architectural Stack Indicator -->
-                            <div class="relative z-10 flex flex-col gap-gutter-md pt-gutter-lg">
-                                <div id="expertise-stack-layers" class="flex flex-col gap-1.5 max-w-52"
-                                    aria-label="Architectural stack layers">
-                                    <button type="button" data-pillar="motion" data-layer-index="3" data-active="false"
-                                        class="stack-tier-btn flex items-center justify-between gap-2 px-2.5 py-1 rounded-md bg-dark-surface-container-low/80 border border-dark-outline-variant/70 text-dark-on-surface-variant font-label text-label-sm backdrop-blur-sm hover:border-dark-primary">
-                                        <span>L4 · 3D &amp; Motion</span>
-                                        <span class="w-1.5 h-1.5 rounded-full bg-dark-outline"></span>
-                                    </button>
-                                    <button type="button" data-pillar="crm" data-layer-index="2" data-active="false"
-                                        class="stack-tier-btn flex items-center justify-between gap-2 px-2.5 py-1 rounded-md bg-dark-surface-container-low/80 border border-dark-outline-variant/70 text-dark-on-surface-variant font-label text-label-sm backdrop-blur-sm hover:border-dark-primary">
-                                        <span>L3 · Custom CRM</span>
-                                        <span class="w-1.5 h-1.5 rounded-full bg-dark-outline"></span>
-                                    </button>
-                                    <button type="button" data-pillar="erp" data-layer-index="1" data-active="true"
-                                        class="stack-tier-btn flex items-center justify-between gap-2 px-2.5 py-1 rounded-md bg-dark-primary-container/90 border border-dark-primary text-dark-on-primary-container font-label text-label-sm backdrop-blur-sm">
-                                        <span>L2 · Enterprise ERP</span>
-                                        <span class="w-1.5 h-1.5 rounded-full bg-dark-primary"></span>
-                                    </button>
-                                    <button type="button" data-pillar="cloud" data-layer-index="0" data-active="false"
-                                        class="stack-tier-btn flex items-center justify-between gap-2 px-2.5 py-1 rounded-md bg-dark-surface-container-low/80 border border-dark-outline-variant/70 text-dark-on-surface-variant font-label text-label-sm backdrop-blur-sm hover:border-dark-primary">
-                                        <span>L1 · Cloud &amp; Billing</span>
-                                        <span class="w-1.5 h-1.5 rounded-full bg-dark-outline"></span>
-                                    </button>
+                            <!-- Live Interactive 3D Three.js Stack Stage -->
+                            <div id="expertise-3d-stage"
+                                class="relative flex flex-col justify-between min-h-80 sm:min-h-96 rounded-2xl bg-dark-surface text-dark-on-surface border border-dark-outline-variant p-gutter-lg overflow-hidden shadow-md">
+                                <canvas id="expertise-3d-canvas" aria-hidden="true"
+                                    class="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing"></canvas>
+
+                                <div
+                                    class="relative z-10 flex items-center justify-between gap-gutter-sm pointer-events-none">
+                                    <span id="expertise-3d-badge"
+                                        class="px-3 py-1 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-md"
+                                        data-design-text-token="label-md">ERP Core</span>
+                                    <span id="expertise-3d-layer-idx"
+                                        class="font-label text-label-md text-dark-on-surface-variant tabular-nums"
+                                        data-design-text-token="label-md">01 / 04 · Drag</span>
                                 </div>
 
-                                <div class="flex flex-col gap-gutter-xs pointer-events-none">
-                                    <span id="expertise-3d-title"
-                                        class="font-headline text-headline-md text-dark-on-surface"
-                                        data-design-text-token="headline-md">Monolithic ERP &amp; Ledger</span>
-                                    <span id="expertise-3d-stack" class="font-label text-label-md text-dark-primary"
-                                        data-design-text-token="label-md">Core PHP · MySQL · HR &amp; Finance</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Right Interactive Stacked Card Deck & Pillar Detail Panel -->
-                        <div id="expertise-stack-deck" class="lg:col-span-7 stack-deck-stage relative pb-5 flex flex-col">
-                            <!-- Stacked Back-Plates (visible layered deck depth) -->
-                            <div aria-hidden="true" data-stack-cycle="true"
-                                class="stack-back-plate stack-back-plate--3 pointer-events-auto cursor-pointer absolute inset-x-6 bottom-0 top-6 rounded-xl bg-light-surface-container-high border border-light-outline-variant opacity-75">
-                            </div>
-                            <div aria-hidden="true" data-stack-cycle="true"
-                                class="stack-back-plate stack-back-plate--2 pointer-events-auto cursor-pointer absolute inset-x-4 bottom-2 top-4 rounded-xl bg-light-primary-container border border-light-outline-variant opacity-85">
-                            </div>
-                            <div aria-hidden="true" data-stack-cycle="true"
-                                class="stack-back-plate stack-back-plate--1 pointer-events-auto cursor-pointer absolute inset-x-2 bottom-3.5 top-2 rounded-xl bg-light-surface-container-low border border-light-outline-variant opacity-95">
-                            </div>
-
-                            <!-- Active Front Stack Card -->
-                            <div id="expertise-stack-card"
-                                class="relative z-10 flex-1 flex flex-col justify-between gap-gutter-lg p-gutter-lg rounded-xl bg-light-surface border border-light-outline-variant shadow-sm">
-                                <!-- Pillar Selector Tabs -->
-                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm" role="tablist"
-                                    aria-label="Engineering expertise pillars">
-                                    <button type="button" role="tab" aria-selected="true" data-pillar="erp"
-                                        class="expertise-tab px-3 py-2.5 rounded-lg bg-light-primary text-light-on-primary font-label text-label-md text-left transition-colors duration-state-change">
-                                        Enterprise ERP
-                                    </button>
-                                    <button type="button" role="tab" aria-selected="false" data-pillar="crm"
-                                        class="expertise-tab px-3 py-2.5 rounded-lg bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-md text-left hover:bg-light-primary-container transition-colors duration-state-change">
-                                        Custom CRM
-                                    </button>
-                                    <button type="button" role="tab" aria-selected="false" data-pillar="motion"
-                                        class="expertise-tab px-3 py-2.5 rounded-lg bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-md text-left hover:bg-light-primary-container transition-colors duration-state-change">
-                                        3D &amp; Motion
-                                    </button>
-                                    <button type="button" role="tab" aria-selected="false" data-pillar="cloud"
-                                        class="expertise-tab px-3 py-2.5 rounded-lg bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-md text-left hover:bg-light-primary-container transition-colors duration-state-change">
-                                        Cloud &amp; Billing
-                                    </button>
-                                </div>
-
-                                <!-- Active Pillar Content -->
-                                <div id="expertise-panel-body" class="flex flex-col gap-gutter-md">
-                                    <div class="flex flex-col gap-gutter-xs">
-                                        <h3 id="expertise-panel-heading"
-                                            class="font-headline text-headline-md text-light-on-surface"
-                                            data-design-text-token="headline-md">
-                                            Enterprise ERP, Financial Ledgers &amp; HR Automation
-                                        </h3>
-                                        <p id="expertise-panel-copy"
-                                            class="font-body text-body-md text-light-on-surface-variant text-pretty"
-                                            data-design-text-token="body-md">
-                                            Designed and maintained a comprehensive Core PHP and MySQL monolithic enterprise
-                                            management system—automating financial ledgers, HR employee lifecycle tracking,
-                                            and internal operations.
-                                        </p>
+                                <div class="relative z-10 flex flex-col gap-gutter-md pt-gutter-lg">
+                                    <div id="expertise-stack-layers" class="flex flex-col gap-1.5 max-w-52"
+                                        aria-label="Architectural stack layers">
+                                        <button type="button" data-pillar="motion" data-layer-index="3" data-active="false"
+                                            class="stack-tier-btn flex items-center justify-between gap-2 px-2.5 py-1 rounded-md bg-dark-surface-container-low/80 border border-dark-outline-variant/70 text-dark-on-surface-variant font-label text-label-sm backdrop-blur-sm hover:border-dark-primary">
+                                            <span>L4 · 3D &amp; Motion</span>
+                                            <span class="w-1.5 h-1.5 rounded-full bg-dark-outline"></span>
+                                        </button>
+                                        <button type="button" data-pillar="crm" data-layer-index="2" data-active="false"
+                                            class="stack-tier-btn flex items-center justify-between gap-2 px-2.5 py-1 rounded-md bg-dark-surface-container-low/80 border border-dark-outline-variant/70 text-dark-on-surface-variant font-label text-label-sm backdrop-blur-sm hover:border-dark-primary">
+                                            <span>L3 · Custom CRM</span>
+                                            <span class="w-1.5 h-1.5 rounded-full bg-dark-outline"></span>
+                                        </button>
+                                        <button type="button" data-pillar="erp" data-layer-index="1" data-active="true"
+                                            class="stack-tier-btn flex items-center justify-between gap-2 px-2.5 py-1 rounded-md bg-dark-primary-container/90 border border-dark-primary text-dark-on-primary-container font-label text-label-sm backdrop-blur-sm">
+                                            <span>L2 · Enterprise ERP</span>
+                                            <span class="w-1.5 h-1.5 rounded-full bg-dark-primary"></span>
+                                        </button>
+                                        <button type="button" data-pillar="cloud" data-layer-index="0" data-active="false"
+                                            class="stack-tier-btn flex items-center justify-between gap-2 px-2.5 py-1 rounded-md bg-dark-surface-container-low/80 border border-dark-outline-variant/70 text-dark-on-surface-variant font-label text-label-sm backdrop-blur-sm hover:border-dark-primary">
+                                            <span>L1 · Cloud &amp; Billing</span>
+                                            <span class="w-1.5 h-1.5 rounded-full bg-dark-outline"></span>
+                                        </button>
                                     </div>
 
-                                    <div id="expertise-panel-chips" class="flex flex-wrap gap-gutter-sm">
-                                        <span
-                                            class="px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md"
-                                            data-design-text-token="label-md">Core PHP</span>
-                                        <span
-                                            class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
-                                            data-design-text-token="label-md">MySQL</span>
-                                        <span
-                                            class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
-                                            data-design-text-token="label-md">Financial Ledgers</span>
-                                        <span
-                                            class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
-                                            data-design-text-token="label-md">HR Workflows</span>
-                                        <span
-                                            class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
-                                            data-design-text-token="label-md">Role-Based Access</span>
+                                    <div class="flex flex-col gap-gutter-xs pointer-events-none">
+                                        <span id="expertise-3d-title"
+                                            class="font-headline text-headline-md text-dark-on-surface"
+                                            data-design-text-token="headline-md">Monolithic ERP &amp; Ledger</span>
+                                        <span id="expertise-3d-stack" class="font-label text-label-md text-dark-primary"
+                                            data-design-text-token="label-md">Core PHP · MySQL · HR &amp; Finance</span>
                                     </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Sticky Stacking Cards (Process Stack Animation) -->
+                        <div class="w-full lg:w-[56%] flex flex-col gap-5">
+
+                            <!-- Stack Card 01: Enterprise ERP -->
+                            <article data-pillar="erp" data-active="true" data-stack-index="0"
+                                style="top: calc(112px + 0px); z-index: 1;"
+                                class="process-stack-card lg:sticky bg-light-surface p-6 md:p-7 rounded-2xl md:rounded-3xl border border-light-outline-variant flex flex-col items-start gap-gutter-md hover:-translate-y-1 group cursor-pointer">
+                                <div class="flex justify-between items-start w-full">
+                                    <div
+                                        class="stack-step-badge relative w-11 h-11 rounded-xl bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center group-hover:bg-light-primary group-hover:border-light-primary group-hover:text-light-on-primary transition-all duration-500">
+                                        <span class="font-label text-label-lg">01</span>
+                                    </div>
+                                    <span
+                                        class="stack-step-ghost font-display text-headline-lg text-light-outline-variant/70 group-hover:text-light-primary/40 transition-colors leading-none tabular-nums">01</span>
+                                </div>
+
+                                <div class="flex flex-col gap-1.5">
+                                    <span class="font-label text-label-sm uppercase tracking-wider text-light-primary"
+                                        data-design-text-token="label-sm">Pillar 01 · ERP Core</span>
+                                    <h3 class="stack-step-title font-headline text-headline-md text-light-on-surface group-hover:text-light-primary transition-colors duration-300"
+                                        data-design-text-token="headline-md">
+                                        Enterprise ERP, Financial Ledgers &amp; HR Automation
+                                    </h3>
+                                </div>
+
+                                <p class="font-body text-body-md text-light-on-surface-variant text-pretty"
+                                    data-design-text-token="body-md">
+                                    Designed and maintained a comprehensive Core PHP and MySQL monolithic enterprise
+                                    management system—automating financial ledgers, HR employee lifecycle tracking, and
+                                    internal operations.
+                                </p>
+
+                                <div class="flex flex-wrap gap-gutter-sm">
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md"
+                                        data-design-text-token="label-md">Core PHP</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">MySQL</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">Financial Ledgers</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">HR Workflows</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">Role-Based Access</span>
                                 </div>
 
                                 <div
-                                    class="pt-gutter-md border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+                                    class="w-full pt-gutter-md border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
                                     <div class="flex items-center gap-gutter-lg">
                                         <div class="flex flex-col">
-                                            <span id="expertise-metric-1-val"
-                                                class="font-display text-title-lg text-light-primary tabular-nums"
+                                            <span class="font-display text-title-lg text-light-primary tabular-nums"
                                                 data-design-text-token="title-lg">3+ Yrs</span>
-                                            <span id="expertise-metric-1-lbl"
-                                                class="font-label text-label-md text-light-on-surface-variant"
+                                            <span class="font-label text-label-md text-light-on-surface-variant"
                                                 data-design-text-token="label-md">ERP Scale</span>
                                         </div>
                                         <div class="flex flex-col">
-                                            <span id="expertise-metric-2-val"
-                                                class="font-display text-title-lg text-light-secondary tabular-nums"
+                                            <span class="font-display text-title-lg text-light-secondary tabular-nums"
                                                 data-design-text-token="title-lg">100%</span>
-                                            <span id="expertise-metric-2-lbl"
-                                                class="font-label text-label-md text-light-on-surface-variant"
+                                            <span class="font-label text-label-md text-light-on-surface-variant"
                                                 data-design-text-token="label-md">Automated Ledgers</span>
                                         </div>
                                     </div>
-                                    <div class="flex items-center gap-gutter-md">
-                                        <button type="button" id="expertise-next-stack"
-                                            class="inline-flex shrink-0 items-center gap-1 px-3 py-1.5 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">
-                                            <span>Next Layer</span>
-                                            <span class="material-symbols-outlined text-body-md"
-                                                aria-hidden="true">layers</span>
-                                        </button>
-                                        <a href="#projects"
-                                            class="inline-flex shrink-0 items-center gap-gutter-xs font-body text-label-lg text-light-primary hover:text-light-secondary transition-colors duration-state-change">
-                                            <span data-design-text-token="label-lg">See CRM &amp; ERP Projects</span>
-                                            <span class="material-symbols-outlined text-title-md"
-                                                aria-hidden="true">arrow_downward</span>
-                                        </a>
-                                    </div>
+                                    <a href="#projects"
+                                        class="inline-flex shrink-0 items-center gap-gutter-xs font-body text-label-lg text-light-primary hover:text-light-secondary transition-colors duration-state-change">
+                                        <span data-design-text-token="label-lg">See CRM &amp; ERP Projects</span>
+                                        <span class="material-symbols-outlined text-title-md"
+                                            aria-hidden="true">arrow_downward</span>
+                                    </a>
                                 </div>
-                            </div>
+                            </article>
+
+                            <!-- Stack Card 02: Custom CRM -->
+                            <article data-pillar="crm" data-active="false" data-stack-index="1"
+                                style="top: calc(112px + 20px); z-index: 2;"
+                                class="process-stack-card lg:sticky bg-light-surface p-6 md:p-7 rounded-2xl md:rounded-3xl border border-light-outline-variant flex flex-col items-start gap-gutter-md hover:-translate-y-1 group cursor-pointer">
+                                <div class="flex justify-between items-start w-full">
+                                    <div
+                                        class="stack-step-badge relative w-11 h-11 rounded-xl bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center group-hover:bg-light-primary group-hover:border-light-primary group-hover:text-light-on-primary transition-all duration-500">
+                                        <span class="font-label text-label-lg">02</span>
+                                    </div>
+                                    <span
+                                        class="stack-step-ghost font-display text-headline-lg text-light-outline-variant/70 group-hover:text-light-primary/40 transition-colors leading-none tabular-nums">02</span>
+                                </div>
+
+                                <div class="flex flex-col gap-1.5">
+                                    <span class="font-label text-label-sm uppercase tracking-wider text-light-primary"
+                                        data-design-text-token="label-sm">Pillar 02 · CRM Suite</span>
+                                    <h3 class="stack-step-title font-headline text-headline-md text-light-on-surface group-hover:text-light-primary transition-colors duration-300"
+                                        data-design-text-token="headline-md">
+                                        Custom CRM Portals &amp; Real-Time Client Administration
+                                    </h3>
+                                </div>
+
+                                <p class="font-body text-body-md text-light-on-surface-variant text-pretty"
+                                    data-design-text-token="body-md">
+                                    Built custom CRM dashboards, client portals, and admin workflows in Laravel,
+                                    Symfony, and CodeIgniter—streamlining onboarding, ticket routing, and SLA
+                                    visibility.
+                                </p>
+
+                                <div class="flex flex-wrap gap-gutter-sm">
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md"
+                                        data-design-text-token="label-md">Laravel</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">Symfony</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">CodeIgniter</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">REST APIs</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">Admin Dashboards</span>
+                                </div>
+
+                                <div
+                                    class="w-full pt-gutter-md border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+                                    <div class="flex items-center gap-gutter-lg">
+                                        <div class="flex flex-col">
+                                            <span class="font-display text-title-lg text-light-primary tabular-nums"
+                                                data-design-text-token="title-lg">4+ Portals</span>
+                                            <span class="font-label text-label-md text-light-on-surface-variant"
+                                                data-design-text-token="label-md">CRM Systems</span>
+                                        </div>
+                                        <div class="flex flex-col">
+                                            <span class="font-display text-title-lg text-light-secondary tabular-nums"
+                                                data-design-text-token="title-lg">Real-Time</span>
+                                            <span class="font-label text-label-md text-light-on-surface-variant"
+                                                data-design-text-token="label-md">Client Sync</span>
+                                        </div>
+                                    </div>
+                                    <a href="#projects"
+                                        class="inline-flex shrink-0 items-center gap-gutter-xs font-body text-label-lg text-light-primary hover:text-light-secondary transition-colors duration-state-change">
+                                        <span data-design-text-token="label-lg">Explore CRM Builds</span>
+                                        <span class="material-symbols-outlined text-title-md"
+                                            aria-hidden="true">arrow_downward</span>
+                                    </a>
+                                </div>
+                            </article>
+
+                            <!-- Stack Card 03: 3D & Motion -->
+                            <article data-pillar="motion" data-active="false" data-stack-index="2"
+                                style="top: calc(112px + 40px); z-index: 3;"
+                                class="process-stack-card lg:sticky bg-light-surface p-6 md:p-7 rounded-2xl md:rounded-3xl border border-light-outline-variant flex flex-col items-start gap-gutter-md hover:-translate-y-1 group cursor-pointer">
+                                <div class="flex justify-between items-start w-full">
+                                    <div
+                                        class="stack-step-badge relative w-11 h-11 rounded-xl bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center group-hover:bg-light-primary group-hover:border-light-primary group-hover:text-light-on-primary transition-all duration-500">
+                                        <span class="font-label text-label-lg">03</span>
+                                    </div>
+                                    <span
+                                        class="stack-step-ghost font-display text-headline-lg text-light-outline-variant/70 group-hover:text-light-primary/40 transition-colors leading-none tabular-nums">03</span>
+                                </div>
+
+                                <div class="flex flex-col gap-1.5">
+                                    <span class="font-label text-label-sm uppercase tracking-wider text-light-primary"
+                                        data-design-text-token="label-sm">Pillar 03 · 3D &amp; Motion</span>
+                                    <h3 class="stack-step-title font-headline text-headline-md text-light-on-surface group-hover:text-light-primary transition-colors duration-300"
+                                        data-design-text-token="headline-md">
+                                        Interactive 3D WebGL Scenes &amp; Scroll Choreography
+                                    </h3>
+                                </div>
+
+                                <p class="font-body text-body-md text-light-on-surface-variant text-pretty"
+                                    data-design-text-token="body-md">
+                                    Crafted responsive React.js frontends enhanced with Three.js 3D geometry and GSAP
+                                    motion timelines across modern agency and SaaS client platforms.
+                                </p>
+
+                                <div class="flex flex-wrap gap-gutter-sm">
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md"
+                                        data-design-text-token="label-md">React.js</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">Three.js</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">GSAP</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">Tailwind CSS</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">WebGL</span>
+                                </div>
+
+                                <div
+                                    class="w-full pt-gutter-md border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+                                    <div class="flex items-center gap-gutter-lg">
+                                        <div class="flex flex-col">
+                                            <span class="font-display text-title-lg text-light-primary tabular-nums"
+                                                data-design-text-token="title-lg">60 FPS</span>
+                                            <span class="font-label text-label-md text-light-on-surface-variant"
+                                                data-design-text-token="label-md">Motion Budget</span>
+                                        </div>
+                                        <div class="flex flex-col">
+                                            <span class="font-display text-title-lg text-light-secondary tabular-nums"
+                                                data-design-text-token="title-lg">8+ Sites</span>
+                                            <span class="font-label text-label-md text-light-on-surface-variant"
+                                                data-design-text-token="label-md">Shipped Live</span>
+                                        </div>
+                                    </div>
+                                    <a href="#projects"
+                                        class="inline-flex shrink-0 items-center gap-gutter-xs font-body text-label-lg text-light-primary hover:text-light-secondary transition-colors duration-state-change">
+                                        <span data-design-text-token="label-lg">View 3D Web Work</span>
+                                        <span class="material-symbols-outlined text-title-md"
+                                            aria-hidden="true">arrow_downward</span>
+                                    </a>
+                                </div>
+                            </article>
+
+                            <!-- Stack Card 04: Cloud & Billing -->
+                            <article data-pillar="cloud" data-active="false" data-stack-index="3"
+                                style="top: calc(112px + 60px); z-index: 4;"
+                                class="process-stack-card lg:sticky bg-light-surface p-6 md:p-7 rounded-2xl md:rounded-3xl border border-light-outline-variant flex flex-col items-start gap-gutter-md hover:-translate-y-1 group cursor-pointer">
+                                <div class="flex justify-between items-start w-full">
+                                    <div
+                                        class="stack-step-badge relative w-11 h-11 rounded-xl bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center group-hover:bg-light-primary group-hover:border-light-primary group-hover:text-light-on-primary transition-all duration-500">
+                                        <span class="font-label text-label-lg">04</span>
+                                    </div>
+                                    <span
+                                        class="stack-step-ghost font-display text-headline-lg text-light-outline-variant/70 group-hover:text-light-primary/40 transition-colors leading-none tabular-nums">04</span>
+                                </div>
+
+                                <div class="flex flex-col gap-1.5">
+                                    <span class="font-label text-label-sm uppercase tracking-wider text-light-primary"
+                                        data-design-text-token="label-sm">Pillar 04 · Cloud &amp; Billing</span>
+                                    <h3 class="stack-step-title font-headline text-headline-md text-light-on-surface group-hover:text-light-primary transition-colors duration-300"
+                                        data-design-text-token="headline-md">
+                                        Automated Billing Pipelines &amp; Cloud Infrastructure
+                                    </h3>
+                                </div>
+
+                                <p class="font-body text-body-md text-light-on-surface-variant text-pretty"
+                                    data-design-text-token="body-md">
+                                    Customized WHMCS billing/support automation, PayTM payment gateways,
+                                    Shopify/WooCommerce stores, and Microsoft Azure PaaS + cPanel/SMTP deployments.
+                                </p>
+
+                                <div class="flex flex-wrap gap-gutter-sm">
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md"
+                                        data-design-text-token="label-md">Microsoft Azure</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">WHMCS</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">Shopify &amp; Woo</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">cPanel &amp; SMTP</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">PayTM API</span>
+                                </div>
+
+                                <div
+                                    class="w-full pt-gutter-md border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+                                    <div class="flex items-center gap-gutter-lg">
+                                        <div class="flex flex-col">
+                                            <span class="font-display text-title-lg text-light-primary tabular-nums"
+                                                data-design-text-token="title-lg">99.9%</span>
+                                            <span class="font-label text-label-md text-light-on-surface-variant"
+                                                data-design-text-token="label-md">Uptime Focus</span>
+                                        </div>
+                                        <div class="flex flex-col">
+                                            <span class="font-display text-title-lg text-light-secondary tabular-nums"
+                                                data-design-text-token="title-lg">End-to-End</span>
+                                            <span class="font-label text-label-md text-light-on-surface-variant"
+                                                data-design-text-token="label-md">CI &amp; Hosting</span>
+                                        </div>
+                                    </div>
+                                    <a href="#projects"
+                                        class="inline-flex shrink-0 items-center gap-gutter-xs font-body text-label-lg text-light-primary hover:text-light-secondary transition-colors duration-state-change">
+                                        <span data-design-text-token="label-lg">See Storefronts</span>
+                                        <span class="material-symbols-outlined text-title-md"
+                                            aria-hidden="true">arrow_downward</span>
+                                    </a>
+                                </div>
+                            </article>
+
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- Technical Skills & Keyword Matrix -->
-            <section id="skills" class="bg-light-surface-container-low border-b border-light-outline-variant">
-                <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-section flex flex-col gap-gutter-xl">
-                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
-                        <div class="flex flex-col gap-gutter-xs">
-                            <span class="font-label text-label-md text-light-secondary uppercase"
-                                data-design-text-token="label-md">Technical Arsenal</span>
-                            <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance"
-                                data-design-text-token="display-md">Skills &amp; Keywords</h2>
+            <!-- Technical Skills & Keyword Matrix (Horizontal Stack Animation) -->
+            <section id="skills"
+                class="bg-light-surface-container-low border-b border-light-outline-variant relative overflow-x-clip">
+                <div
+                    class="absolute top-1/2 left-0 w-full h-72 bg-gradient-to-r from-transparent via-light-primary/5 to-transparent blur-3xl -translate-y-1/2 pointer-events-none">
+                </div>
+
+                <div id="skills-scroll-track" class="relative z-10 max-w-7xl mx-auto px-gutter-md md:px-page-margin py-section lg:min-h-[215vh]">
+                    <div id="skills-sticky-frame" class="lg:sticky lg:top-24 flex flex-col gap-gutter-lg">
+                        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+                            <div class="flex flex-col gap-gutter-xs">
+                                <div class="flex items-center gap-2">
+                                    <span class="block w-3.5 h-1.5 rounded-[2px] bg-light-secondary"></span>
+                                    <span class="font-label text-label-md text-light-secondary uppercase tracking-wider"
+                                        data-design-text-token="label-md">Technical Arsenal</span>
+                                </div>
+                                <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance"
+                                    data-design-text-token="display-md">Skills &amp; Keywords</h2>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-md">
+                                <!-- Horizontal Stack Step Pills -->
+                                <div class="flex flex-wrap items-center gap-1.5" role="group"
+                                    aria-label="Skill stack layers">
+                                    <button type="button" data-skill-target="0" data-active="true"
+                                        class="skills-nav-pill px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-md text-light-on-surface transition-colors duration-state-change">
+                                        01 · Backend
+                                    </button>
+                                    <button type="button" data-skill-target="1" data-active="false"
+                                        class="skills-nav-pill px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-md text-light-on-surface transition-colors duration-state-change">
+                                        02 · Frontend
+                                    </button>
+                                    <button type="button" data-skill-target="2" data-active="false"
+                                        class="skills-nav-pill px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-md text-light-on-surface transition-colors duration-state-change">
+                                        03 · Commerce
+                                    </button>
+                                    <button type="button" data-skill-target="3" data-active="false"
+                                        class="skills-nav-pill px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-md text-light-on-surface transition-colors duration-state-change">
+                                        04 · Cloud
+                                    </button>
+                                </div>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <button type="button" id="skills-prev-btn" aria-label="Previous skill stack"
+                                        class="w-9 h-9 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-primary hover:text-light-on-primary hover:border-light-primary transition-colors duration-state-change">
+                                        <span class="material-symbols-outlined text-title-md"
+                                            aria-hidden="true">arrow_back</span>
+                                    </button>
+                                    <button type="button" id="skills-next-btn" aria-label="Next skill stack"
+                                        class="w-9 h-9 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-primary hover:text-light-on-primary hover:border-light-primary transition-colors duration-state-change">
+                                        <span class="material-symbols-outlined text-title-md"
+                                            aria-hidden="true">arrow_forward</span>
+                                    </button>
+                                </div>
+                            </div>
                         </div>
-                        <p class="font-body text-body-md text-light-on-surface-variant max-w-md text-pretty"
-                            data-design-text-token="body-md">
-                            Production-tested across monolithic enterprise ERPs, custom CRMs, RESTful APIs, cloud
-                            hosting, and 3D interactive frontends.
-                        </p>
-                    </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 items-stretch gap-gutter-lg">
-                        <!-- Skill Card 1: Backend & Enterprise -->
-                        <article data-component-id="card-elevated" data-component-type="card"
-                            data-component-variant="elevated"
-                            class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-light-surface border border-light-outline-variant">
-                            <header class="flex items-center justify-between gap-gutter-sm">
-                                <h3 class="font-headline text-headline-md text-light-on-surface"
-                                    data-design-text-token="headline-md">Backend &amp; Enterprise</h3>
-                                <span class="material-symbols-outlined text-headline-md text-light-primary"
-                                    aria-hidden="true">dns</span>
-                            </header>
-                            <p class="font-body text-body-md text-light-on-surface-variant text-pretty"
-                                data-design-text-token="body-md">
-                                Architecting high-reliability CRM, ERP, financial ledger, and HR automation backends
-                                with clean database modeling.
-                            </p>
-                            <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
-                                <span
-                                    class="px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md"
-                                    data-design-text-token="label-md">Laravel</span>
-                                <span
-                                    class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
-                                    data-design-text-token="label-md">Core PHP</span>
-                                <span
-                                    class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
-                                    data-design-text-token="label-md">Symfony</span>
-                                <span
-                                    class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
-                                    data-design-text-token="label-md">CodeIgniter</span>
-                                <span
-                                    class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
-                                    data-design-text-token="label-md">Node.js</span>
-                                <span
-                                    class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
-                                    data-design-text-token="label-md">Core Java</span>
-                                <span
-                                    class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
-                                    data-design-text-token="label-md">REST APIs</span>
-                                <span
-                                    class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
-                                    data-design-text-token="label-md">MySQL &amp; JDBC</span>
-                            </div>
-                        </article>
+                        <!-- Horizontal Stack Viewport -->
+                        <div id="skills-stack-stage"
+                            class="relative flex lg:block gap-4 overflow-x-auto lg:overflow-hidden snap-x snap-mandatory lg:snap-none pb-2 lg:pb-0 lg:h-[365px] w-full rounded-3xl">
 
-                        <!-- Skill Card 2: Frontend & 3D Motion -->
-                        <article data-component-id="card-elevated" data-component-type="card"
-                            data-component-variant="elevated"
-                            class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-light-surface border border-light-outline-variant">
-                            <header class="flex items-center justify-between gap-gutter-sm">
-                                <h3 class="font-headline text-headline-md text-light-on-surface"
-                                    data-design-text-token="headline-md">Frontend &amp; 3D Motion</h3>
-                                <span class="material-symbols-outlined text-headline-md text-light-secondary"
-                                    aria-hidden="true">deployed_code</span>
-                            </header>
-                            <p class="font-body text-body-md text-light-on-surface-variant text-pretty"
-                                data-design-text-token="body-md">
-                                Building responsive interfaces, interactive client dashboards, and WebGL 3D motion
-                                experiences that stand out.
-                            </p>
-                            <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
-                                <span
-                                    class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md"
-                                    data-design-text-token="label-md">React.js</span>
-                                <span
-                                    class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md"
-                                    data-design-text-token="label-md">Three.js</span>
-                                <span
-                                    class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md"
-                                    data-design-text-token="label-md">GSAP</span>
-                                <span
-                                    class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
-                                    data-design-text-token="label-md">JavaScript (ES6+)</span>
-                                <span
-                                    class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
-                                    data-design-text-token="label-md">Tailwind CSS</span>
-                                <span
-                                    class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
-                                    data-design-text-token="label-md">HTML5 / CSS3</span>
-                                <span
-                                    class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
-                                    data-design-text-token="label-md">AJAX / JSON</span>
-                            </div>
-                        </article>
+                            <!-- Skill Card 01: Backend & Enterprise -->
+                            <article data-component-id="card-elevated" data-component-type="card"
+                                data-component-variant="elevated" data-skill-index="0" data-active="true"
+                                style="z-index: 1;"
+                                class="skill-stack-card shrink-0 w-[86%] sm:w-[78%] snap-center lg:snap-align-none lg:absolute lg:top-0 lg:bottom-0 lg:left-0 lg:w-[calc(100%-96px)] flex flex-col justify-between gap-gutter-md p-6 md:p-8 rounded-2xl md:rounded-3xl bg-light-surface border border-light-outline-variant group cursor-pointer">
+                                <div class="flex flex-col gap-gutter-md">
+                                    <div class="flex items-start justify-between gap-gutter-sm">
+                                        <div class="flex items-center gap-gutter-md">
+                                            <div
+                                                class="skill-stack-badge w-11 h-11 rounded-xl bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-primary group-hover:bg-light-primary group-hover:border-light-primary group-hover:text-light-on-primary transition-all duration-500">
+                                                <span class="material-symbols-outlined text-headline-md"
+                                                    aria-hidden="true">dns</span>
+                                            </div>
+                                            <div class="flex flex-col gap-0.5">
+                                                <span class="font-label text-label-sm uppercase tracking-wider text-light-primary"
+                                                    data-design-text-token="label-sm">Stack 01 · Server &amp; Data</span>
+                                                <h3 class="skill-stack-title font-headline text-headline-md text-light-on-surface group-hover:text-light-primary transition-colors duration-300"
+                                                    data-design-text-token="headline-md">Backend &amp; Enterprise</h3>
+                                            </div>
+                                        </div>
+                                        <span
+                                            class="skill-stack-ghost font-display text-headline-lg text-light-outline-variant/70 group-hover:text-light-primary/40 transition-colors leading-none tabular-nums">01</span>
+                                    </div>
+                                    <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-3xl"
+                                        data-design-text-token="body-md">
+                                        Architecting high-reliability CRM, ERP, financial ledger, and HR automation backends
+                                        with clean database modeling.
+                                    </p>
+                                </div>
+                                <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md"
+                                        data-design-text-token="label-md">Laravel</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">Core PHP</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">Symfony</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">CodeIgniter</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">Node.js</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">Core Java</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">REST APIs</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">MySQL &amp; JDBC</span>
+                                </div>
+                            </article>
 
-                        <!-- Skill Card 3: CMS, E-Commerce & Billing -->
-                        <article data-component-id="card-elevated" data-component-type="card"
-                            data-component-variant="elevated"
-                            class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-light-surface border border-light-outline-variant">
-                            <header class="flex items-center justify-between gap-gutter-sm">
-                                <h3 class="font-headline text-headline-md text-light-on-surface"
-                                    data-design-text-token="headline-md">CMS &amp; E-Commerce</h3>
-                                <span class="material-symbols-outlined text-headline-md text-light-primary"
-                                    aria-hidden="true">storefront</span>
-                            </header>
-                            <p class="font-body text-body-md text-light-on-surface-variant text-pretty"
-                                data-design-text-token="body-md">
-                                Customizing high-traffic storefronts, plugin ecosystems, payment gateways, and automated
-                                hosting billing engines.
-                            </p>
-                            <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
-                                <span
-                                    class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
-                                    data-design-text-token="label-md">WordPress (ACF / Divi)</span>
-                                <span
-                                    class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
-                                    data-design-text-token="label-md">WooCommerce</span>
-                                <span
-                                    class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
-                                    data-design-text-token="label-md">Shopify</span>
-                                <span
-                                    class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
-                                    data-design-text-token="label-md">WHMCS Automation</span>
-                                <span
-                                    class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
-                                    data-design-text-token="label-md">PayTM Gateway</span>
-                            </div>
-                        </article>
+                            <!-- Skill Card 02: Frontend & 3D Motion -->
+                            <article data-component-id="card-elevated" data-component-type="card"
+                                data-component-variant="elevated" data-skill-index="1" data-active="false"
+                                style="z-index: 2;"
+                                class="skill-stack-card shrink-0 w-[86%] sm:w-[78%] snap-center lg:snap-align-none lg:absolute lg:top-0 lg:bottom-0 lg:left-0 lg:w-[calc(100%-96px)] flex flex-col justify-between gap-gutter-md p-6 md:p-8 rounded-2xl md:rounded-3xl bg-light-surface border border-light-outline-variant group cursor-pointer">
+                                <div class="flex flex-col gap-gutter-md">
+                                    <div class="flex items-start justify-between gap-gutter-sm">
+                                        <div class="flex items-center gap-gutter-md">
+                                            <div
+                                                class="skill-stack-badge w-11 h-11 rounded-xl bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-secondary group-hover:bg-light-primary group-hover:border-light-primary group-hover:text-light-on-primary transition-all duration-500">
+                                                <span class="material-symbols-outlined text-headline-md"
+                                                    aria-hidden="true">deployed_code</span>
+                                            </div>
+                                            <div class="flex flex-col gap-0.5">
+                                                <span class="font-label text-label-sm uppercase tracking-wider text-light-primary"
+                                                    data-design-text-token="label-sm">Stack 02 · UI &amp; WebGL</span>
+                                                <h3 class="skill-stack-title font-headline text-headline-md text-light-on-surface group-hover:text-light-primary transition-colors duration-300"
+                                                    data-design-text-token="headline-md">Frontend &amp; 3D Motion</h3>
+                                            </div>
+                                        </div>
+                                        <span
+                                            class="skill-stack-ghost font-display text-headline-lg text-light-outline-variant/70 group-hover:text-light-primary/40 transition-colors leading-none tabular-nums">02</span>
+                                    </div>
+                                    <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-3xl"
+                                        data-design-text-token="body-md">
+                                        Building responsive interfaces, interactive client dashboards, and WebGL 3D motion
+                                        experiences that stand out.
+                                    </p>
+                                </div>
+                                <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md"
+                                        data-design-text-token="label-md">React.js</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md"
+                                        data-design-text-token="label-md">Three.js</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md"
+                                        data-design-text-token="label-md">GSAP</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">JavaScript (ES6+)</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">Tailwind CSS</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">HTML5 / CSS3</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">AJAX / JSON</span>
+                                </div>
+                            </article>
 
-                        <!-- Skill Card 4: Cloud, DevOps & AI -->
-                        <article data-component-id="card-elevated" data-component-type="card"
-                            data-component-variant="elevated"
-                            class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-light-surface border border-light-outline-variant">
-                            <header class="flex items-center justify-between gap-gutter-sm">
-                                <h3 class="font-headline text-headline-md text-light-on-surface"
-                                    data-design-text-token="headline-md">Cloud &amp; AI Tooling</h3>
-                                <span class="material-symbols-outlined text-headline-md text-light-secondary"
-                                    aria-hidden="true">cloud_done</span>
-                            </header>
-                            <p class="font-body text-body-md text-light-on-surface-variant text-pretty"
-                                data-design-text-token="body-md">
-                                End-to-end server deployment, domain &amp; SMTP management, technical SEO, and
-                                AI-accelerated engineering workflows.
-                            </p>
-                            <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
-                                <span
-                                    class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
-                                    data-design-text-token="label-md">Microsoft Azure PaaS</span>
-                                <span
-                                    class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
-                                    data-design-text-token="label-md">cPanel &amp; SMTP</span>
-                                <span
-                                    class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
-                                    data-design-text-token="label-md">Git &amp; GitHub</span>
-                                <span
-                                    class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
-                                    data-design-text-token="label-md">JIRA</span>
-                                <span
-                                    class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
-                                    data-design-text-token="label-md">Claude Code &amp; Gemini</span>
-                                <span
-                                    class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
-                                    data-design-text-token="label-md">Technical SEO</span>
+                            <!-- Skill Card 03: CMS, E-Commerce & Billing -->
+                            <article data-component-id="card-elevated" data-component-type="card"
+                                data-component-variant="elevated" data-skill-index="2" data-active="false"
+                                style="z-index: 3;"
+                                class="skill-stack-card shrink-0 w-[86%] sm:w-[78%] snap-center lg:snap-align-none lg:absolute lg:top-0 lg:bottom-0 lg:left-0 lg:w-[calc(100%-96px)] flex flex-col justify-between gap-gutter-md p-6 md:p-8 rounded-2xl md:rounded-3xl bg-light-surface border border-light-outline-variant group cursor-pointer">
+                                <div class="flex flex-col gap-gutter-md">
+                                    <div class="flex items-start justify-between gap-gutter-sm">
+                                        <div class="flex items-center gap-gutter-md">
+                                            <div
+                                                class="skill-stack-badge w-11 h-11 rounded-xl bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-primary group-hover:bg-light-primary group-hover:border-light-primary group-hover:text-light-on-primary transition-all duration-500">
+                                                <span class="material-symbols-outlined text-headline-md"
+                                                    aria-hidden="true">storefront</span>
+                                            </div>
+                                            <div class="flex flex-col gap-0.5">
+                                                <span class="font-label text-label-sm uppercase tracking-wider text-light-primary"
+                                                    data-design-text-token="label-sm">Stack 03 · Commerce &amp; Billing</span>
+                                                <h3 class="skill-stack-title font-headline text-headline-md text-light-on-surface group-hover:text-light-primary transition-colors duration-300"
+                                                    data-design-text-token="headline-md">CMS &amp; E-Commerce</h3>
+                                            </div>
+                                        </div>
+                                        <span
+                                            class="skill-stack-ghost font-display text-headline-lg text-light-outline-variant/70 group-hover:text-light-primary/40 transition-colors leading-none tabular-nums">03</span>
+                                    </div>
+                                    <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-3xl"
+                                        data-design-text-token="body-md">
+                                        Customizing high-traffic storefronts, plugin ecosystems, payment gateways, and automated
+                                        hosting billing engines.
+                                    </p>
+                                </div>
+                                <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">WordPress (ACF / Divi)</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">WooCommerce</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">Shopify</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">WHMCS Automation</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">PayTM Gateway</span>
+                                </div>
+                            </article>
+
+                            <!-- Skill Card 04: Cloud, DevOps & AI -->
+                            <article data-component-id="card-elevated" data-component-type="card"
+                                data-component-variant="elevated" data-skill-index="3" data-active="false"
+                                style="z-index: 4;"
+                                class="skill-stack-card shrink-0 w-[86%] sm:w-[78%] snap-center lg:snap-align-none lg:absolute lg:top-0 lg:bottom-0 lg:left-0 lg:w-[calc(100%-96px)] flex flex-col justify-between gap-gutter-md p-6 md:p-8 rounded-2xl md:rounded-3xl bg-light-surface border border-light-outline-variant group cursor-pointer">
+                                <div class="flex flex-col gap-gutter-md">
+                                    <div class="flex items-start justify-between gap-gutter-sm">
+                                        <div class="flex items-center gap-gutter-md">
+                                            <div
+                                                class="skill-stack-badge w-11 h-11 rounded-xl bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-secondary group-hover:bg-light-primary group-hover:border-light-primary group-hover:text-light-on-primary transition-all duration-500">
+                                                <span class="material-symbols-outlined text-headline-md"
+                                                    aria-hidden="true">cloud_done</span>
+                                            </div>
+                                            <div class="flex flex-col gap-0.5">
+                                                <span class="font-label text-label-sm uppercase tracking-wider text-light-primary"
+                                                    data-design-text-token="label-sm">Stack 04 · Cloud &amp; AI</span>
+                                                <h3 class="skill-stack-title font-headline text-headline-md text-light-on-surface group-hover:text-light-primary transition-colors duration-300"
+                                                    data-design-text-token="headline-md">Cloud &amp; AI Tooling</h3>
+                                            </div>
+                                        </div>
+                                        <span
+                                            class="skill-stack-ghost font-display text-headline-lg text-light-outline-variant/70 group-hover:text-light-primary/40 transition-colors leading-none tabular-nums">04</span>
+                                    </div>
+                                    <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-3xl"
+                                        data-design-text-token="body-md">
+                                        End-to-end server deployment, domain &amp; SMTP management, technical SEO, and
+                                        AI-accelerated engineering workflows.
+                                    </p>
+                                </div>
+                                <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">Microsoft Azure PaaS</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">cPanel &amp; SMTP</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">Git &amp; GitHub</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">JIRA</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">Claude Code &amp; Gemini</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md"
+                                        data-design-text-token="label-md">Technical SEO</span>
+                                </div>
+                            </article>
+                        </div>
+
+                        <!-- Horizontal Stack Progress Footer -->
+                        <div class="flex items-center justify-between gap-gutter-md pt-gutter-xs">
+                            <div class="flex-1 h-1.5 rounded-full bg-light-surface-container overflow-hidden">
+                                <div id="skills-progress-bar"
+                                    class="h-full w-1/4 rounded-full bg-light-primary transition-all duration-150 ease-out">
+                                </div>
                             </div>
-                        </article>
+                            <span id="skills-progress-label"
+                                class="font-label text-label-md text-light-on-surface-variant tabular-nums shrink-0"
+                                data-design-text-token="label-md">01 / 04 · Horizontal Stack</span>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -1590,54 +1883,25 @@
             var stackBurst = 0;
             var activeColorHex = 0xFFB2BD;
 
-            var expTabs = document.querySelectorAll('.expertise-tab');
+            var stackCards = document.querySelectorAll('.process-stack-card');
             var tierBtns = document.querySelectorAll('.stack-tier-btn');
-            var stackDeck = document.getElementById('expertise-stack-deck');
-            var stackCard = document.getElementById('expertise-stack-card');
-            var nextStackBtn = document.getElementById('expertise-next-stack');
-            var backPlates = document.querySelectorAll('[data-stack-cycle="true"]');
 
             var expBadge = document.getElementById('expertise-3d-badge');
             var expLayerIdx = document.getElementById('expertise-3d-layer-idx');
             var expTitle = document.getElementById('expertise-3d-title');
             var expStack = document.getElementById('expertise-3d-stack');
-            var expHeading = document.getElementById('expertise-panel-heading');
-            var expCopy = document.getElementById('expertise-panel-copy');
-            var expChips = document.getElementById('expertise-panel-chips');
-            var expM1Val = document.getElementById('expertise-metric-1-val');
-            var expM1Lbl = document.getElementById('expertise-metric-1-lbl');
-            var expM2Val = document.getElementById('expertise-metric-2-val');
-            var expM2Lbl = document.getElementById('expertise-metric-2-lbl');
             var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            var shuffleTimer = null;
             var syncExpertise3D = null;
 
-            function triggerDeckAnimation() {
-                if (reducedMotion || !stackCard) return;
-                stackCard.classList.remove('stack-card-promote');
-                void stackCard.offsetWidth;
-                stackCard.classList.add('stack-card-promote');
-
-                if (stackDeck) {
-                    stackDeck.classList.add('is-shuffling');
-                    if (shuffleTimer) clearTimeout(shuffleTimer);
-                    shuffleTimer = setTimeout(function () {
-                        stackDeck.classList.remove('is-shuffling');
-                    }, 260);
-                }
-            }
-
-            function selectPillar(key, skipAnimation) {
+            function selectPillar(key) {
                 var data = pillars[key];
                 if (!data) return;
+                var changed = activeKey !== key;
                 activeKey = key;
 
-                expTabs.forEach(function (t) {
-                    var isSelected = t.getAttribute('data-pillar') === key;
-                    t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-                    t.className = isSelected
-                        ? 'expertise-tab px-3 py-2.5 rounded-lg bg-light-primary text-light-on-primary font-label text-label-md text-left transition-colors duration-state-change'
-                        : 'expertise-tab px-3 py-2.5 rounded-lg bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-md text-left hover:bg-light-primary-container transition-colors duration-state-change';
+                stackCards.forEach(function (card) {
+                    var isActive = card.getAttribute('data-pillar') === key;
+                    card.setAttribute('data-active', isActive ? 'true' : 'false');
                 });
 
                 tierBtns.forEach(function (btn) {
@@ -1658,70 +1922,217 @@
                 if (expLayerIdx) expLayerIdx.textContent = data.num;
                 if (expTitle) expTitle.textContent = data.title;
                 if (expStack) expStack.textContent = data.stack;
-                if (expHeading) expHeading.textContent = data.heading;
-                if (expCopy) expCopy.textContent = data.copy;
-                if (expM1Val) expM1Val.textContent = data.m1Val;
-                if (expM1Lbl) expM1Lbl.textContent = data.m1Lbl;
-                if (expM2Val) expM2Val.textContent = data.m2Val;
-                if (expM2Lbl) expM2Lbl.textContent = data.m2Lbl;
-
-                if (expChips) {
-                    expChips.innerHTML = data.chips.map(function (c, idx) {
-                        var cls = idx === 0
-                            ? 'stack-chip-animate px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md'
-                            : 'stack-chip-animate px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md';
-                        return '<span class="' + cls + '" style="--chip-i:' + idx + '" data-design-text-token="label-md">' + c + '</span>';
-                    }).join('');
-                }
 
                 targetRot.x = data.rot.x;
                 targetRot.y = data.rot.y;
                 activeLayerIdx = data.layerIdx;
                 activeColorHex = data.color;
-                stackBurst = reducedMotion ? 0 : 1.0;
-
-                if (!skipAnimation) {
-                    triggerDeckAnimation();
+                if (changed && !reducedMotion) {
+                    stackBurst = 0.95;
                 }
+
                 if (typeof syncExpertise3D === 'function' && reducedMotion) {
                     syncExpertise3D();
                 }
             }
 
-            expTabs.forEach(function (tab, idx) {
-                tab.addEventListener('click', function () {
-                    selectPillar(tab.getAttribute('data-pillar'));
-                });
-                tab.addEventListener('keydown', function (e) {
-                    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-                        e.preventDefault();
-                        var dir = e.key === 'ArrowRight' ? 1 : -1;
-                        var nextIdx = (idx + dir + expTabs.length) % expTabs.length;
-                        expTabs[nextIdx].focus();
-                        selectPillar(expTabs[nextIdx].getAttribute('data-pillar'));
-                    }
+            stackCards.forEach(function (card) {
+                card.addEventListener('click', function (e) {
+                    if (e.target && e.target.closest('a')) return;
+                    selectPillar(card.getAttribute('data-pillar'));
                 });
             });
 
             tierBtns.forEach(function (btn) {
                 btn.addEventListener('click', function () {
-                    selectPillar(btn.getAttribute('data-pillar'));
+                    var key = btn.getAttribute('data-pillar');
+                    selectPillar(key);
+                    var targetCard = document.querySelector('.process-stack-card[data-pillar="' + key + '"]');
+                    if (targetCard) {
+                        var idx = parseInt(targetCard.getAttribute('data-stack-index') || '0', 10);
+                        var topY = targetCard.getBoundingClientRect().top + window.scrollY - (112 + idx * 20);
+                        window.scrollTo({
+                            top: Math.max(0, topY),
+                            behavior: reducedMotion ? 'auto' : 'smooth'
+                        });
+                    }
                 });
             });
 
-            function cycleNextStack() {
-                var currentIdx = pillarOrder.indexOf(activeKey);
-                var nextKey = pillarOrder[(currentIdx + 1) % pillarOrder.length];
-                selectPillar(nextKey);
+            // Horizontal scroll-driven card stack (#skills) + sticky vertical stack (#expertise-3d)
+            var skillTrack = document.getElementById('skills-scroll-track');
+            var skillStage = document.getElementById('skills-stack-stage');
+            var skillCards = document.querySelectorAll('.skill-stack-card');
+            var skillPills = document.querySelectorAll('.skills-nav-pill');
+            var skillPrevBtn = document.getElementById('skills-prev-btn');
+            var skillNextBtn = document.getElementById('skills-next-btn');
+            var skillProgressBar = document.getElementById('skills-progress-bar');
+            var skillProgressLabel = document.getElementById('skills-progress-label');
+            var activeSkillIndex = 0;
+            var scrollTicking = false;
+
+            function easeOutCubic(t) {
+                return 1 - Math.pow(1 - t, 3);
             }
 
-            if (nextStackBtn) {
-                nextStackBtn.addEventListener('click', cycleNextStack);
+            function setSkillNavActive(idx) {
+                activeSkillIndex = idx;
+                skillCards.forEach(function (card, i) {
+                    card.setAttribute('data-active', i === idx ? 'true' : 'false');
+                });
+                skillPills.forEach(function (pill, i) {
+                    pill.setAttribute('data-active', i === idx ? 'true' : 'false');
+                });
+                if (skillProgressBar) {
+                    skillProgressBar.style.width = ((idx + 1) / Math.max(1, skillCards.length)) * 100 + '%';
+                }
+                if (skillProgressLabel) {
+                    var numStr = '0' + (idx + 1);
+                    skillProgressLabel.textContent = numStr + ' / 0' + skillCards.length + ' · Horizontal Stack';
+                }
             }
 
-            backPlates.forEach(function (plate) {
-                plate.addEventListener('click', cycleNextStack);
+            function updateSkillsStackOnScroll() {
+                if (!skillCards.length || !skillStage) return;
+                var isDesktop = window.innerWidth >= 1024;
+                if (!isDesktop) {
+                    skillCards.forEach(function (card) {
+                        card.style.transform = '';
+                        card.style.opacity = '';
+                    });
+                    return;
+                }
+
+                var stageW = skillStage.clientWidth || 1000;
+                var cardW = Math.max(320, stageW - 96);
+                var progress = 0;
+
+                if (skillTrack) {
+                    var rect = skillTrack.getBoundingClientRect();
+                    var travel = Math.max(1, skillTrack.offsetHeight - window.innerHeight);
+                    progress = Math.min(1, Math.max(0, (96 - rect.top) / travel));
+                }
+
+                var segments = Math.max(1, skillCards.length - 1);
+                var stepFloat = progress * segments;
+                var currentActive = Math.min(skillCards.length - 1, Math.round(stepFloat));
+
+                skillCards.forEach(function (card, idx) {
+                    if (reducedMotion) {
+                        var offset = idx === currentActive ? 0 : (idx < currentActive ? idx * 24 : stageW);
+                        card.style.transform = 'translateX(' + offset + 'px)';
+                        card.style.opacity = idx === currentActive ? '1' : '0.4';
+                        return;
+                    }
+
+                    var x = 0;
+                    if (idx > 0) {
+                        var localP = Math.min(1, Math.max(0, stepFloat - (idx - 1)));
+                        var eased = easeOutCubic(localP);
+                        var startX = cardW + 16 + (idx - 1) * 26;
+                        var endX = idx * 28;
+                        x = startX + (endX - startX) * eased;
+                    }
+
+                    var buriedDepth = Math.max(0, stepFloat - idx);
+                    var scale = Math.max(0.91, 1 - buriedDepth * 0.025);
+                    var opacity = Math.max(0.86, 1 - buriedDepth * 0.05);
+                    card.style.transform = 'translateX(' + x.toFixed(2) + 'px) scale(' + scale.toFixed(4) + ')';
+                    card.style.opacity = opacity.toFixed(3);
+                });
+
+                setSkillNavActive(currentActive);
+                if (skillProgressBar) {
+                    skillProgressBar.style.width = (25 + progress * 75).toFixed(1) + '%';
+                }
+            }
+
+            function goToSkillCard(idx) {
+                var clamped = Math.max(0, Math.min(skillCards.length - 1, idx));
+                if (window.innerWidth >= 1024 && skillTrack) {
+                    var travel = Math.max(1, skillTrack.offsetHeight - window.innerHeight);
+                    var trackTop = skillTrack.getBoundingClientRect().top + window.scrollY - 96;
+                    var targetScroll = trackTop + (clamped / Math.max(1, skillCards.length - 1)) * travel;
+                    window.scrollTo({
+                        top: Math.max(0, targetScroll),
+                        behavior: reducedMotion ? 'auto' : 'smooth'
+                    });
+                } else if (skillStage && skillCards[clamped]) {
+                    var targetCard = skillCards[clamped];
+                    skillStage.scrollTo({
+                        left: targetCard.offsetLeft - 12,
+                        behavior: reducedMotion ? 'auto' : 'smooth'
+                    });
+                    setSkillNavActive(clamped);
+                }
+            }
+
+            skillPills.forEach(function (pill) {
+                pill.addEventListener('click', function () {
+                    goToSkillCard(parseInt(pill.getAttribute('data-skill-target') || '0', 10));
+                });
             });
+
+            skillCards.forEach(function (card) {
+                card.addEventListener('click', function () {
+                    goToSkillCard(parseInt(card.getAttribute('data-skill-index') || '0', 10));
+                });
+            });
+
+            if (skillPrevBtn) {
+                skillPrevBtn.addEventListener('click', function () {
+                    goToSkillCard((activeSkillIndex - 1 + skillCards.length) % skillCards.length);
+                });
+            }
+            if (skillNextBtn) {
+                skillNextBtn.addEventListener('click', function () {
+                    goToSkillCard((activeSkillIndex + 1) % skillCards.length);
+                });
+            }
+            if (skillStage) {
+                skillStage.addEventListener('scroll', function () {
+                    if (window.innerWidth >= 1024) return;
+                    var center = skillStage.scrollLeft + skillStage.clientWidth / 2;
+                    var best = 0;
+                    var bestDist = Infinity;
+                    skillCards.forEach(function (card, i) {
+                        var cardCenter = card.offsetLeft + card.clientWidth / 2;
+                        var d = Math.abs(center - cardCenter);
+                        if (d < bestDist) {
+                            bestDist = d;
+                            best = i;
+                        }
+                    });
+                    setSkillNavActive(best);
+                }, { passive: true });
+            }
+
+            function updateActiveStackOnScroll() {
+                scrollTicking = false;
+                if (stackCards.length) {
+                    var chosen = stackCards[0];
+                    stackCards.forEach(function (card, idx) {
+                        var stickyTop = 112 + idx * 20;
+                        var rect = card.getBoundingClientRect();
+                        if (rect.top <= stickyTop + 56) {
+                            chosen = card;
+                        }
+                    });
+                    var key = chosen.getAttribute('data-pillar');
+                    if (key && key !== activeKey) {
+                        selectPillar(key);
+                    }
+                }
+                updateSkillsStackOnScroll();
+            }
+            window.addEventListener('scroll', function () {
+                if (!scrollTicking) {
+                    scrollTicking = true;
+                    window.requestAnimationFrame(updateActiveStackOnScroll);
+                }
+            }, { passive: true });
+            window.addEventListener('resize', updateSkillsStackOnScroll, { passive: true });
+            updateSkillsStackOnScroll();
 
             try {
                 if (typeof THREE === 'undefined') return;
