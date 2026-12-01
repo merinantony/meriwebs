@@ -250,15 +250,6 @@
                     have moved, been renamed, or contains a small typo.
                 </p>
 
-                <!-- Requested Path Diagnostic Pill -->
-                <div
-                    class="error-reveal-3 inline-flex max-w-full items-center gap-gutter-sm px-gutter-md py-2 rounded-lg bg-light-surface-container border border-light-outline-variant">
-                    <span class="font-label text-label-sm uppercase text-light-primary shrink-0">GET</span>
-                    <code id="missing-path"
-                        class="font-label text-label-md text-light-on-surface truncate">/404</code>
-                    <span class="font-label text-label-sm text-light-secondary shrink-0">→ 404</span>
-                </div>
-
                 <!-- Primary Recovery CTAs -->
                 <div class="error-reveal-4 flex flex-wrap items-center gap-gutter-md">
                     <a href="/"
@@ -306,45 +297,13 @@
                 </div>
             </div>
 
-            <!-- Right Illustration Stage -->
-            <div class="lg:col-span-5">
+            <!-- Right Circular Illustration Stage -->
+            <div class="lg:col-span-5 flex items-center justify-center">
                 <div
-                    class="relative rounded-2xl bg-[#050303] border border-dark-outline-variant p-gutter-lg pb-0 overflow-hidden shadow-[0_24px_60px_rgba(99,6,37,0.18)]">
-                    <!-- Subtle Ambient Mulberry Glow -->
-                    <div aria-hidden="true"
-                        class="absolute -top-20 -right-16 w-64 h-64 rounded-full bg-light-primary/30 blur-3xl pointer-events-none">
-                    </div>
-                    <div aria-hidden="true"
-                        class="absolute -bottom-12 -left-12 w-56 h-56 rounded-full bg-light-secondary/20 blur-3xl pointer-events-none">
-                    </div>
-
-                    <!-- Top Status Bar -->
-                    <div class="relative z-10 flex items-center justify-between gap-gutter-sm mb-gutter-sm">
-                        <span
-                            class="px-3 py-1 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-md">
-                            ERR_404
-                        </span>
-                        <span class="font-label text-label-md text-dark-on-surface-variant tabular-nums">
-                            meriwebs.in
-                        </span>
-                    </div>
-
-                    <!-- Puzzled Portrait Illustration -->
-                    <div class="relative z-10 error-float mx-auto max-w-sm">
-                        <img src="/assets/img/merin-404.jpg"
-                            alt="Merin Antony looking puzzled at her laptop while debugging a missing page"
-                            class="w-full h-auto block object-cover rounded-t-xl">
-                    </div>
-
-                    <!-- Bottom Overlay Caption -->
-                    <div
-                        class="relative z-20 -mx-gutter-lg px-gutter-lg py-gutter-md bg-gradient-to-t from-dark-surface via-dark-surface/95 to-transparent flex items-center justify-between gap-gutter-sm">
-                        <span class="font-body text-label-lg text-dark-on-surface">
-                            "Let's trace that URL back home."
-                        </span>
-                        <span class="material-symbols-outlined text-title-lg text-dark-primary"
-                            aria-hidden="true">terminal</span>
-                    </div>
+                    class="relative w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 mx-auto rounded-full overflow-hidden bg-gradient-to-br from-light-primary-container via-light-surface-container to-light-surface-container-high border-2 border-light-outline-variant ring-1 ring-light-primary/15 ring-offset-4 ring-offset-light-surface shadow-[0_24px_60px_rgba(99,6,37,0.12)] error-float">
+                    <img src="/assets/img/merin-404.png"
+                        alt="Merin Antony looking puzzled at her laptop while debugging a missing page"
+                        class="w-full h-full block object-contain object-bottom pt-4 scale-105 origin-bottom">
                 </div>
             </div>
 
@@ -366,10 +325,6 @@
 
     <script>
         (function () {
-            var pathEl = document.getElementById('missing-path');
-            if (pathEl && window.location) {
-                pathEl.textContent = window.location.pathname || '/404';
-            }
             var backBtn = document.getElementById('go-back-btn');
             if (backBtn) {
                 backBtn.addEventListener('click', function () {
